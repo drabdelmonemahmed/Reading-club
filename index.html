@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reading Club"><meta name="theme-color" content="#1F3A5F"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading Comprehension Course</title>
+<meta name="claude:search" content="An interactive Year 7 reading comprehension course in the British KS3 to IGCSE style. Students read passages, type answers, check model answers with reasons, earn stars and track progress on colourful lesson cards. Friendly navy, teal, coral and sunshine study app with a reading panel beside the questions, like an online workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0e1726);--ink:light-dark(#1b2533,#e9eef5);--soft:light-dark(#5d6a7a,#9fb0c3);
+--navy:#1F3A5F;--deep:light-dark(#1F3A5F,#111f34);--teal:#2A9D8F;--tealink:light-dark(#1d7f73,#5fd0c2);--tealbg:light-dark(#e3f4f1,#11302d);
+--coral:#E76F51;--coralink:light-dark(#c9512f,#ff8f74);--coralbg:light-dark(#fdece6,#3a1f19);
+--sun:#F2B33D;--sunbg:light-dark(#fdf3dc,#2e2714);--sunink:light-dark(#8a5d00,#f2c766);
+--sky:#3D8BD9;--skybg:light-dark(#e5f0fb,#142a42);
+--card:light-dark(#ffffff,#15233a);--paper:light-dark(#f2f0ea,#132036);--line:light-dark(#e2ded4,#26385a);
+--ok:light-dark(#1f8a4c,#5ad48c);--okbg:light-dark(#e4f5ea,#133224);
+--sh:0 1px 2px rgba(20,30,50,.06),0 6px 20px rgba(20,30,50,.07);
+--safe-b:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Lexend,sans-serif;line-height:1.08;margin:0 0 .35em;font-weight:600}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(25px,3.4vw,32px)}h3{font-size:20px}
+p{margin:.3em 0 .8em;max-width:68ch}
+a{color:var(--tealink)}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(4vw,16px);min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 19px Fredoka,sans-serif;margin-right:auto}
+.logo svg{width:34px;height:34px;flex:none}
+.tabs{display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;gap:8px;color:#d7e3ef;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;min-height:44px;white-space:nowrap}
+.tabs a svg{width:20px;height:20px;flex:none}
+.tabs a.on{background:#fff;color:var(--navy);font-weight:600}
+.tabs a:hover:not(.on){background:rgba(255,255,255,.12)}
+@media(max-width:820px){
+ .top .tabs{display:none}
+ .bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px calc(6px + var(--safe-b));box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+ .bottom a{flex-direction:column;gap:2px;font-size:11.5px;padding:6px 2px;color:var(--soft);border-radius:12px;justify-content:center;text-align:center}
+ .bottom a svg{width:24px;height:24px}
+ .bottom a.on{background:var(--tealbg);color:var(--tealink);font-weight:600}
+ body{padding-bottom:calc(76px + var(--safe-b))}
+}
+@media(min-width:821px){.bottom{display:none}}
+/* buttons */
+button,.btn{font:600 15.5px Lexend,system-ui,sans-serif;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn.big{font-size:17px;min-height:54px;padding:12px 26px;background:var(--coral);border-color:var(--coral);box-shadow:0 6px 0 #b94f35}
+.btn.big:active{transform:translateY(3px);box-shadow:0 3px 0 #b94f35}
+button.ghost{background:transparent;color:var(--tealink)}
+button.soft{background:var(--tealbg);border-color:transparent;color:var(--tealink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+textarea,input[type=text],select{font:16px/1.5 Lexend,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:11px 14px;width:100%}
+textarea:focus,input:focus,select:focus{border-color:var(--teal);outline:none}
+textarea{resize:vertical;min-height:70px}
+select{min-height:46px;max-width:100%}
+/* hero */
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,4vw,48px);align-items:center;position:relative}
+.hero h1{color:#fff}.hero p{color:#cfdceb;font-size:18px}
+.hello{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;color:#9fe3d9;font:600 20px Fredoka,sans-serif}
+.hello button{min-height:36px;padding:4px 12px;font-size:13px;background:transparent;border-color:rgba(255,255,255,.35)}
+.hello input{max-width:220px;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.ringbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:rgba(255,255,255,.07);border-radius:24px;padding:18px 20px}
+.ring{width:118px;height:118px}
+.ringbox b{font:600 30px Fredoka,sans-serif;color:#fff;display:block;line-height:1.1}
+.ringbox span{color:#cfdceb;font-size:15px}
+.stars{display:inline-flex;gap:2px;vertical-align:middle}
+.stars svg{width:20px;height:20px}
+.hero-art{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-art{display:none}.ring{width:96px;height:96px}}
+.next{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.next small{color:#cfdceb}
+/* lesson cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.lc{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--sh);border:2px solid transparent;transition:transform .15s}
+a.lc:hover{transform:translateY(-3px);border-color:var(--teal)}
+.lc .art{height:104px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 16px;color:#fff;position:relative}
+.lc .art .g{font:700 40px Fredoka,sans-serif;line-height:1;letter-spacing:-.5px}
+.lc .art .nb{font:600 14px Fredoka,sans-serif;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 10px}
+.lc .art::after{content:"";position:absolute;right:-24px;top:-24px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.14)}
+.lc .bd{padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.lc .bd b{font:600 18px Fredoka,sans-serif}
+.lc .bd small{color:var(--soft);font-size:14px;line-height:1.4}
+.lc .ft{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.chip.go{background:var(--coralbg);color:var(--coralink)}
+.chip.done{background:var(--okbg);color:var(--ok)}
+.chip.wip{background:var(--sunbg);color:var(--sunink)}
+.chip.lock{background:var(--paper);color:var(--soft)}
+.lc.locked{box-shadow:none;background:var(--paper)}
+.lc.locked .art{filter:saturate(.25) opacity(.55)}
+.c0{background:var(--teal)}.c1{background:var(--coral)}.c2{background:#d99a1e}.c3{background:var(--sky)}.cN{background:var(--navy)}
+/* how-it-works strip */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:h}
+.how div{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.how div::before{counter-increment:h;content:counter(h);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sunbg);color:var(--sunink);font:600 17px Fredoka,sans-serif;margin-bottom:6px}
+.how b{display:block}.how small{color:var(--soft)}
+/* page head */
+.ph{background:var(--deep);color:#fff}
+.ph h1{color:#fff;margin-bottom:.2em}
+.ph p{color:#cfdceb}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.meta span{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-size:14px}
+.crumb{color:#9fe3d9;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+/* sticky progress + steps */
+.sp{position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.sp .wrap{padding:8px max(4vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pbar{flex:1 1 160px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.pbar .tr{flex:1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.pbar .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#56c2b4);border-radius:6px;transition:width .3s}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;background:var(--paper);color:var(--ink);min-height:38px;display:flex;align-items:center}
+@media(min-width:1000px){.jump{flex:0 1 auto}}
+/* boxes */
+.box{border-radius:20px;padding:18px 20px;margin:14px 0;background:var(--card);box-shadow:var(--sh)}
+.box.teal{background:var(--tealbg);box-shadow:none}.box.coral{background:var(--coralbg);box-shadow:none}.box.sun{background:var(--sunbg);box-shadow:none}
+.box.teal h3{color:var(--tealink)}.box.coral h3{color:var(--coralink)}.box.sun h3{color:var(--sunink)}
+.box ul{margin:.2em 0;padding-left:1.2em}.box li{margin:.25em 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:12px 0}
+.find div{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.find b.L{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:#fff;font:700 26px Fredoka,sans-serif;margin-bottom:8px}
+.find div:nth-child(4n+1) b.L{background:var(--teal)}.find div:nth-child(4n+2) b.L{background:var(--coral)}.find div:nth-child(4n+3) b.L{background:#d99a1e}.find div:nth-child(4n+4) b.L{background:var(--sky)}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sec-h .n{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sun);color:#3b2a00;font:700 22px Fredoka,sans-serif}
+.sec-h h2{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:16px;overflow:hidden}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.scroll{overflow-x:auto;border-radius:16px;box-shadow:var(--sh)}
+/* study */
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.study .text{position:sticky;top:140px;max-height:calc(100vh - 160px);overflow:auto;border-radius:20px}
+@media(max-width:1000px){.study{grid-template-columns:1fr}.study .text{position:static;max-height:none}}
+.passage{background:var(--card);border-radius:20px;padding:22px 24px;font-family:Literata,Georgia,serif;font-size:17.5px;line-height:1.75;box-shadow:var(--sh);border-top:6px solid var(--sun)}
+.passage h3{font-family:Literata,Georgia,serif;font-size:23px;text-align:center;margin-bottom:2px;font-weight:600}
+.passage .sub{text-align:center;color:var(--soft);font-style:italic;margin:0 0 14px;max-width:none}
+.passage p{display:grid;grid-template-columns:28px minmax(0,1fr);max-width:none;margin:0 0 .85em}
+.passage p i.n{font-style:normal;font-family:Fredoka,sans-serif;color:var(--tealink);font-weight:600;font-size:15px;padding-top:3px}
+.passage .src{display:block;font-family:Lexend,sans-serif;font-size:13px;color:var(--soft)}
+/* question cards */
+.q{border-radius:20px;padding:16px 18px;margin:14px 0;background:var(--card);box-shadow:var(--sh);border:2px solid transparent}
+.q.full{border-color:var(--ok)}.q.part{border-color:var(--sun)}
+.q .h{display:flex;gap:12px;align-items:flex-start}
+.q .qn{flex:none;background:var(--navy);color:#fff;border-radius:12px;min-width:36px;height:36px;display:grid;place-items:center;font:600 16px Fredoka,sans-serif;padding:0 8px}
+:root[data-theme=dark] .q .qn{background:var(--teal)}
+.q.full .qn{background:var(--ok)}
+.q .mk{flex:none;margin-left:auto;font-size:13px;font-weight:600;color:var(--sunink);background:var(--sunbg);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.q .qt{padding-top:5px}
+.q textarea,.q .opt,.q .scroll,.q .chk{margin-top:12px}
+.q .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.model{display:none;margin-top:14px;border-radius:16px;padding:14px 16px;background:var(--tealbg)}
+.model.show{display:block}
+.model .why{margin-top:8px}.model .why b{color:var(--coralink)}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14.5px;font-weight:600}
+.self button{min-width:48px;padding:6px 12px;background:var(--card);color:var(--tealink)}
+.self button.on{background:var(--teal);color:#fff}
+.opt{display:grid;gap:8px}
+.opt label{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;min-height:48px;background:var(--card)}
+.opt label:has(input:checked){border-color:var(--teal);background:var(--tealbg)}
+.opt input,.tf input{width:22px;height:22px;accent-color:#2A9D8F;flex:none}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--coralink);font-weight:600}
+.tf td:not(:first-child){text-align:center;width:64px;vertical-align:middle}
+/* score */
+.score{background:var(--deep);color:#fff;border-radius:24px;padding:22px 24px;margin:24px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:520px){.score{grid-template-columns:1fr}}
+.score .big{font:600 50px Fredoka,sans-serif;line-height:1;color:#7fe6d8}
+.score .stars svg{width:28px;height:28px}
+.score p{color:#d4e0ec;margin:.3em 0}
+.prof{display:grid;gap:9px;margin:10px 0}
+.prof .row{display:grid;grid-template-columns:104px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14.5px}
+.prof .tr{height:14px;background:rgba(255,255,255,.15);border-radius:7px;overflow:hidden}
+.prof .tr i{display:block;height:100%;background:#7fe6d8}
+.prof .tr i.low{background:#ff9b82}
+.mres{border-radius:12px;padding:10px 14px;margin-bottom:12px;background:var(--card)}
+.mres.good{border:2px solid var(--ok)}.mres.good b{color:var(--ok)}
+.mres.lost{border:2px solid var(--sun)}.mres.lost>b{color:var(--sunink)}
+.mres ul{margin:.2em 0;padding-left:1.2em}.mres p{margin:.4em 0}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.workon{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;margin-top:14px}
+.workon h3{color:#F2B33D;margin:0 0 6px}.workon p{margin:.35em 0;font-size:15px}.workon a{color:#7fe6d8}
+.chk{display:grid;gap:8px}
+.chk .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:10px 14px;background:var(--card);border-radius:14px;box-shadow:var(--sh)}
+.chk .r>div{display:flex;gap:6px;flex-wrap:wrap}
+.chk button{padding:6px 14px;font-size:14px;min-height:40px;background:transparent;color:var(--tealink)}
+.chk button.on{background:var(--teal);color:#fff}
+.wsel{display:flex;gap:8px;align-items:center;flex:1 1 240px;max-width:380px}
+.reveal-steps{padding-left:1.2em}.reveal-steps li{margin:6px 0}
+.hide{display:none!important}
+.tag{display:inline-block;font-size:13.5px;background:var(--sun);color:#3b2a00;padding:4px 12px;border-radius:999px;font-weight:600;margin-bottom:10px}
+.lead{font-size:18px;color:var(--soft)}
+.alt{background:var(--paper)}
+/* reading sheet (mobile) */
+.fab{position:fixed;right:16px;bottom:calc(88px + var(--safe-b));z-index:35;box-shadow:0 8px 24px rgba(0,0,0,.2);background:var(--sun);border-color:var(--sun);color:#3b2a00}
+@media(min-width:1001px){.fab{display:none}}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(10,20,35,.5);display:flex;align-items:flex-end}
+.sheet>div{background:var(--bg);width:100%;max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:14px 16px calc(20px + var(--safe-b))}
+.sheet .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;position:sticky;top:-14px;background:var(--bg);padding:6px 0}
+footer{background:var(--deep);color:#c4d4e3;font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}.passage{padding:18px 16px;font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.model.show{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(-4px)}}.q.full .qn{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.25)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2A9D8F"/><path d="M8 12c4-1.5 8-1.5 12 1v17c-4-2.5-8-2.5-12-1z" fill="#fff"/><path d="M32 12c-4-1.5-8-1.5-12 1v17c4-2.5 8-2.5 12-1z" fill="#dff5f1"/><circle cx="27" cy="23" r="5" fill="none" stroke="#F2B33D" stroke-width="2.6"/><path d="M30.5 26.5l3.5 3.5" stroke="#F2B33D" stroke-width="2.8" stroke-linecap="round"/></svg>Reading Club</a>
+<nav class="tabs" aria-label="Main"><a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='3' width='7' height='7' rx='2'/><rect x='14' y='3' width='7' height='7' rx='2'/><rect x='3' y='14' width='7' height='7' rx='2'/><rect x='14' y='14' width='7' height='7' rx='2'/></svg>My lessons</a><a href="#lesson-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='11' cy='11' r='6'/><path d='M20 20l-4.5-4.5'/></svg>Lesson 1</a><a href="#lesson-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 19V5h9l3 3v11z'/><path d='M8 13h6M8 16h4'/></svg>Lesson 2</a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V7a4 4 0 0 1 8 0v4'/></svg>Parents</a></nav></div></header>
+<main id="app"><div class="band"><div class="wrap"><p>Loading the course…</p></div></div></main>
+<footer class="band"><div class="wrap">Reading Comprehension Course · Year 7 · British curriculum (KS3 → IGCSE). All reading texts are written for this course. Answers are saved in this browser on this device.</div></footer>
+<nav class="bottom tabs" aria-label="Main"><a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='3' width='7' height='7' rx='2'/><rect x='14' y='3' width='7' height='7' rx='2'/><rect x='3' y='14' width='7' height='7' rx='2'/><rect x='14' y='14' width='7' height='7' rx='2'/></svg>My lessons</a><a href="#lesson-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='11' cy='11' r='6'/><path d='M20 20l-4.5-4.5'/></svg>Lesson 1</a><a href="#lesson-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 19V5h9l3 3v11z'/><path d='M8 13h6M8 16h4'/></svg>Lesson 2</a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V7a4 4 0 0 1 8 0v4'/></svg>Parents</a></nav>
+<div id="sheetroot"></div>
+
+<script>
+{
+/* ================= DATA ================= */
+const SK={R:'Retrieval',V:'Vocabulary',I:'Inference',L:'Language',S:'Structure',P:'Prediction'};
+
+const DIAG={id:'diagnostic',title:'The Lighthouse Key',total:30,
+paras:[
+`Maya had never liked boats. As the small ferry lurched over another grey wave, she gripped the rail until her knuckles turned white and fixed her eyes on the island ahead: a dark hump of rock with a single white lighthouse standing on top like a candle on a cake. “Nearly there,” said her mother brightly, but Maya noticed that she, too, was holding on tightly.`,
+`Grandad was waiting at the end of the wooden jetty, his yellow raincoat flapping in the wind. He was taller than Maya remembered, but thinner, and he leaned on a walking stick she had never seen before. When he hugged her, he smelled of salt, pipe smoke and old books — exactly as he always had — and for a moment the knot in her stomach loosened.`,
+`The cottage beside the lighthouse was small and crooked, as if it had spent a hundred years bracing itself against the wind. Inside, a fire crackled in the grate, and every shelf was crowded with treasures: glass floats, a ship in a bottle, faded maps with curling corners. On a hook by the door hung a heavy iron key, as long as Maya’s hand.`,
+`“What’s that for?” she asked. “That,” said Grandad, “opens the lamp room at the top of the tower. Nobody has been up there for eleven years — not since they made the light automatic.” He paused, and his eyes drifted towards the window, where the sky was darkening. “Your grandmother used to say the lighthouse had a heartbeat. I never quite knew what she meant.”`,
+`That night the storm arrived. Rain hammered on the roof like a thousand impatient fingers, and the wind howled around the tower. Maya lay awake, counting the seconds between each sweep of the beam across her ceiling. <i>One, two, three, four, five — light. One, two, three, four, five — light.</i> It was strangely comforting, like a slow, steady pulse.`,
+`Then, just after midnight, the beam stopped.`,
+`Maya sat up. Darkness pressed against the window. Somewhere out on the black water, she knew, there could be boats. She thought of the ferry, of her mother’s tight grip on the rail. Before she could change her mind, she pulled on her jumper, crept down the stairs, and lifted the iron key from its hook.`],
+secs:[
+['Section A — Finding information',[
+{n:'1',sk:'R',m:1,q:`Where was Maya travelling to?`,a:`To an island / to Grandad’s island (with the lighthouse).`,w:`Paragraph 1: “fixed her eyes on the island ahead”. 1 mark for ‘island’.`},
+{n:'2',sk:'R',m:2,q:`Give <b>two</b> things about Grandad that were different from how Maya remembered him. (Paragraph 2)`,a:`Any two: he was <b>thinner</b>; he used a <b>walking stick</b> she had never seen before; he seemed <b>taller</b> than she remembered.`,w:`All three are stated in paragraph 2. 1 mark each, max 2. Not the raincoat (the text doesn’t say it is new) and not the smell (it was “exactly as he always had”).`},
+{n:'3',sk:'R',m:2,q:`Name <b>two</b> of the ‘treasures’ on the shelves in the cottage.`,a:`Any two: glass floats; a ship in a bottle; faded maps.`,w:`Listed after the colon in paragraph 3. 1 mark each. The key is <b>not</b> a shelf treasure — it hangs on a hook.`},
+{n:'4',sk:'R',m:1,q:`How long has it been since anyone went into the lamp room?`,a:`Eleven years.`,w:`Paragraph 4: “Nobody has been up there for eleven years.”`}]],
+['Section B — Vocabulary',[
+{n:'5',sk:'V',m:1,t:'mc',q:`“the small ferry <b>lurched</b> over another grey wave”. Which meaning is closest?`,opts:['moved smoothly','moved suddenly and unsteadily','stopped','sank slowly'],key:1,a:`b) moved suddenly and unsteadily.`,w:`The boat goes over a wave and Maya grips the rail — the movement is rough, not smooth.`},
+{n:'6',sk:'V',m:1,q:`Find and copy <b>one word</b> from paragraph 3 that means ‘getting ready to resist something difficult’.`,a:`bracing`,w:`“as if it had spent a hundred years <b>bracing</b> itself against the wind”.`},
+{n:'7',sk:'V',m:2,q:`“Rain <b>hammered</b> on the roof”. What does the word ‘hammered’ suggest about the rain?`,a:`The rain was very heavy and loud, hitting the roof hard and again and again, like blows from a hammer.`,w:`1 mark for heavy/strong/hard; 1 more for linking to a hammer: loud, repeated, forceful hits.`}]],
+['Section C — Reading between the lines',[
+{n:'8',sk:'I',m:2,q:`How does Maya feel on the ferry? Give a short quotation to support your answer.`,a:`Scared / nervous. Evidence: “gripped the rail until her knuckles turned white” or “Maya had never liked boats”.`,w:`1 mark for the feeling + 1 mark for a quotation that proves it.`},
+{n:'9',sk:'I',m:2,q:`“‘Nearly there,’ said her mother brightly, but Maya noticed that she, too, was holding on tightly.” What does this suggest about Maya’s mother?`,a:`She is also nervous, but she is pretending to be cheerful to reassure Maya.`,w:`‘Brightly’ = cheerful voice; ‘holding on tightly’ = fear. 1 mark: she is nervous too. 2 marks: she hides it to calm Maya.`},
+{n:'10',sk:'I',m:2,q:`Why do you think “the knot in her stomach loosened” when Grandad hugged her?`,a:`Because Grandad smelled the same as always, which felt familiar and safe, so Maya felt less worried.`,w:`1 mark: she felt calmer. 1 mark: the reason — the familiar smell / being with someone she loves after the scary journey.`},
+{n:'11',sk:'I',m:3,q:`In paragraph 4, what can you work out about Grandad’s feelings when he talks about Maya’s grandmother? Use evidence.`,a:`He feels sad and misses her. “He paused” and “his eyes drifted towards the window” — he stops and looks away as if remembering. “Used to say” suggests she is no longer alive.`,w:`1 mark: feeling. 1 mark: quotation. 1 mark: explaining how the quotation shows the feeling. This is a mini P-E-E answer — Lesson 4.`}]],
+['Section D — The writer’s language',[
+{n:'12a',sk:'L',m:1,t:'mc',q:`“a single white lighthouse standing on top like a candle on a cake”. Which technique is this?`,opts:['metaphor','simile','personification','alliteration'],key:1,a:`A simile.`,w:`It compares using ‘like’.`},
+{n:'12b',sk:'L',m:2,q:`Explain what this comparison makes you imagine about the lighthouse.`,a:`It is tall, thin and white, standing alone right on top of a round island, like one candle on a cake. It also seems small from far away, and its light is like a flame.`,w:`1 mark: shape/colour/position. 1 mark: a further idea — alone (‘single’), small from far away, or the light like a flame.`},
+{n:'13',sk:'L',m:2,q:`“Darkness pressed against the window.” Name the technique and explain its effect.`,a:`Personification — darkness does a human action (‘pressed’). It makes the dark feel heavy and threatening, as if trying to get in, building tension.`,w:`1 mark technique; 1 mark effect.`}]],
+['Section E — How the text is built',[
+{n:'14',sk:'S',m:2,q:`In paragraph 5 the beam is “like a slow, steady pulse”. Which earlier part of the story does this link back to? Explain.`,a:`The grandmother said “the lighthouse had a heartbeat” (paragraph 4). A pulse is a heartbeat, so Maya now understands what she meant.`,w:`1 mark: finding the ‘heartbeat’ line. 1 mark: explaining the link.`},
+{n:'15',sk:'S',m:2,q:`Paragraph 6 is only one short sentence. Why do you think the writer did this?`,a:`To create shock and tension. It stands out on its own and makes the reader stop suddenly — just like the light stopping. It is the turning point.`,w:`1 mark: tension/suspense. 1 mark: why — it stands out, turning point, mirrors the sudden stop.`}]],
+['Section F — Prediction',[
+{n:'16',sk:'P',m:2,q:`What do you think Maya will do next? Use evidence from the text.`,a:`She will climb the tower and open the lamp room with the key to try to restart the light so boats are safe.`,w:`1 mark prediction; 1 mark evidence: she “lifted the iron key”, the key “opens the lamp room”, “there could be boats”.`}]]
+]};
+
+const L1={id:'lesson-1',title:'The Bees on the Roof',total:20,
+paras:[
+`Eighteen floors above the busy streets of central London, where most people see only air-conditioning units and pigeons, Sam Okafor sees a farm. Since 2019, the roof of the hotel where he works as head chef has been home to six wooden beehives — and around 120,000 honeybees.`,
+`The idea began almost by accident. Sam had read an article about the decline of bees in Britain and was surprised to learn that cities can actually be good places for them. “People imagine bees need the countryside,” he explains, “but London is full of parks, gardens and window boxes. In some ways, there is more variety of flowers here than on a farm that grows only one crop.”`,
+`Persuading the hotel’s managers was harder. Some worried that guests would be stung; others thought the hives would be too expensive. Sam answered their concerns one by one. The hives would be placed on a part of the roof that guests never visit, and because bees fly upwards when they leave the hive, they would be well above anyone’s head by the time they crossed the street. As for the cost, a local beekeeping club offered to lend the equipment for the first year in exchange for being allowed to train its members on the roof.`,
+`Looking after the bees is a team effort. Four members of staff — two chefs, a receptionist and a maintenance engineer — have completed a beginners’ course and take turns to check the hives every week from April to September. In winter, the bees cluster together inside the hive to keep warm, so the beekeepers leave them alone except for a quick monthly check.`,
+`The results have been impressive. In a good summer, the six hives produce up to 150 kilograms of honey. Sam uses it in the hotel kitchen: drizzled over breakfast yoghurt, baked into a honey cake and mixed into salad dressings. Small jars are also sold at reception, and all the money raised goes to a charity that plants wildflowers in schools.`,
+`However, not everyone is convinced. Some experts warn that if too many cities keep honeybees, there may not be enough flowers to go round, leaving less food for wild bees, such as bumblebees, which are in greater danger. Sam takes this seriously. “Keeping hives is only half the job,” he says. “The other half is planting.” Last year the team added forty pots of lavender, thyme and sunflowers to the roof terrace.`,
+`For Sam, the bees have changed the way he sees his job. “Before, honey was just something that came in a jar,” he says. “Now I know that one bee makes about a twelfth of a teaspoon of honey in its whole life. You never waste a drop after you learn that.”`],
+secs:[['Independent practice',[
+{n:'1',m:1,q:`How many floors above the street are the beehives?`,a:`Eighteen (18).`,w:`Para 1: “Eighteen floors above the busy streets”. Scan for a number.`},
+{n:'2',m:1,q:`In which year did the bees first arrive on the roof?`,a:`2019.`,w:`Para 1: “Since 2019”. Four digits stand out when you scan.`},
+{n:'3',m:1,q:`What is Sam’s job at the hotel?`,a:`Head chef.`,w:`Para 1: “where he works as head chef”.`},
+{n:'4',m:2,q:`Look at paragraph 2. Give <b>two</b> reasons why cities can be good places for bees.`,a:`(1) London is full of parks, gardens and window boxes; (2) there is more variety of flowers than on a farm that grows only one crop.`,w:`1 mark each. “Parks, gardens and window boxes” together count as <b>one</b> reason.`},
+{n:'5',m:2,q:`Look at paragraph 3. Give <b>two</b> worries the managers had about the beehives.`,a:`(1) Guests might be stung; (2) the hives might be too expensive.`,w:`Question word <i>worries</i> = text words <i>worried</i> and <i>concerns</i>. 1 mark each.`},
+{n:'6',m:2,q:`Explain <b>in your own words</b> why people walking in the street below are not in danger from the bees.`,a:`When bees leave the hive they go up into the air, so they are already high over people’s heads before they fly across the road.`,w:`1 mark: bees fly upwards. 1 mark: so they are high above people when they cross the street. Copying the text exactly = max 1.`},
+{n:'7',m:2,t:'tf',q:`True or false?`,items:[[`The beekeeping club lent the equipment without asking for anything back.`,false],[`Four members of staff completed a beginners’ course.`,true],[`The hives are checked every week all year round.`,false],[`Money from the honey jars goes to a charity that plants wildflowers.`,true]],a:`a) False · b) True · c) False · d) True`,w:`a) The club wanted to train its members on the roof. c) Weekly only April–September; monthly in winter. 4 correct = 2 marks; 2–3 correct = 1 mark.`},
+{n:'8',m:2,q:`Give <b>three</b> ways honey is used in the hotel kitchen.`,a:`Drizzled over breakfast yoghurt; baked into a honey cake; mixed into salad dressings.`,w:`Para 5, after the colon. 3 correct = 2 marks; 2 correct = 1 mark. Selling jars at reception is <b>not</b> a kitchen use.`},
+{n:'9',m:2,q:`Look at paragraph 6. What problem do some experts warn about?`,a:`If too many cities keep honeybees, there may not be enough flowers, so wild bees like bumblebees will have less food.`,w:`1 mark: not enough flowers. 1 mark: less food for wild bees.`},
+{n:'10',m:1,q:`What did the team do last year to help with this problem?`,a:`They planted forty pots of lavender, thyme and sunflowers on the roof terrace.`,w:`Para 6, last sentence. ‘Planted flowers’ is enough.`},
+{n:'11',m:1,q:`How much honey does one bee make in its whole life?`,a:`About a twelfth of a teaspoon.`,w:`Para 7. Scan for <i>bee makes</i>.`},
+{n:'12',m:1,t:'order',q:`Put these events in the order they happened.`,items:[`The team planted lavender, thyme and sunflowers.`,`Sam read an article about bees.`,`Staff completed a beginners’ course.`,`Sam answered the managers’ concerns.`],key:[4,1,3,2],a:`Article (1) → managers’ concerns (2) → course (3) → planting (4).`,w:`Follows paragraph order 2 → 3 → 4 → 6. All four correct for 1 mark.`},
+{n:'13',m:1,q:`Find and copy a phrase from paragraph 1 which shows that most people think the roof is a boring place.`,a:`“where most people see only air-conditioning units and pigeons”`,w:`The word <i>only</i> shows people see nothing special there.`},
+{n:'14 ★',sk:'I',m:1,q:`<b>Challenge:</b> Sam says, “You never waste a drop after you learn that.” What has he learned, and why does it make him careful with honey?`,a:`One bee makes only a tiny amount of honey in its whole life, so every drop is the work of many bees and is precious.`,w:`Link the tiny amount to the idea that honey is valuable. This is <b>inference</b> — a preview of Lesson 3.`}]]]};
+
+const WARM=[['decline','a fall or drop in number'],['variety','many different kinds'],['persuade','to make someone agree to do something'],['concerns','things that make you worried'],['cluster','to group closely together'],['convinced','sure that something is true or right'],['maintenance','keeping buildings and machines working'],['drizzle','to put a thin stream of liquid over food']];
+const WARMOPTS=[3,7,4,0,6,1,2,5].map(i=>WARM[i][1]);
+
+const GUIDED=[
+{n:'a',q:`What time does the event finish?`,a:`9.30 pm.`,w:`Key word <i>finish</i> → “from 7 pm <u>to 9.30 pm</u>”; the second time is the end.`},
+{n:'b',q:`Who is providing the telescopes?`,a:`The Astronomy Club.`,w:`Key word <i>telescopes</i> → “provided by the Astronomy Club”.`},
+{n:'c',q:`What will the hot chocolate money be used for?`,a:`The library fund.`,w:`Question says <i>money</i>; text says <i>profits</i>.`},
+{n:'d',q:`Why are students told to wear warm clothes? <i>(The text uses a different phrase!)</i>`,a:`Because it will be cold — below 5°C.`,w:`Question: <i>warm clothes</i>; text: <i>wrap up warmly</i>. The reason comes after the colon.`},
+{n:'e',q:`Give <b>two</b> things that will be different if it is cloudy.`,a:`It moves to the school hall; Mr Hughes gives a talk on the planets.`,w:`Key word <i>cloudy</i> → last sentence.`}];
+const SYN=[['money made','profits'],['given / supplied','provided'],['get colder','drop below 5°C'],['dress in warm clothes','wrap up warmly']];
+
+const ROAD=[
+['0','Diagnostic test','Find strengths and weak points across all skills','diagnostic'],
+['1','Finding the facts','Retrieval: skim, scan and the FIND routine','lesson-1'],
+['2','Word detective','Vocabulary in context: clue words, prefixes, substitution test','lesson-2'],
+['3','Reading between the lines','Inference: feelings and character from actions and speech'],
+['4','Prove it!','Point – Evidence – Explain paragraphs'],
+['✓','Checkpoint 1','Mixed test on lessons 1–4'],
+['5','Get to the point','Summarising main ideas in your own words'],
+['6','How is it built?','Structure: openings, shifts in focus, endings'],
+['7','Words with power','Word choice and connotations'],
+['8','Painting pictures','Simile, metaphor, personification and their effect'],
+['✓','Checkpoint 2','Mixed test on lessons 5–8'],
+['9','Why was it written?','Purpose, audience and viewpoint'],
+['10','Fact, opinion and persuasion','Spotting persuasive techniques'],
+['11','Two texts, one question','Comparing texts'],
+['12','Exam ready','Timing, reading the question, full exam paper'],
+['★','Final test','Same format as the diagnostic — measure progress']];
+
+
+const L2={id:'lesson-2',title:'The Clockmaker of the Night Market',total:15,
+paras:[
+`By the time the sun had sunk behind the minarets, the old square had been utterly transformed. Where there had been nothing but dusty paving stones at noon, there were now dozens of makeshift stalls, their canvas roofs strung with lanterns that bobbed and swayed in the breeze. Zara clutched her grandmother’s hand and stared. She had never seen anything so vibrant: bolts of saffron and scarlet silk, pyramids of glossy dates, copper pots that gleamed like small suns.`,
+`“Stay close,” Grandmother murmured. “It is easy to get lost here, and the crowd is relentless — it never stops moving.” She was right. People surged past on every side, chattering, bargaining and laughing, and Zara had to weave between elbows and baskets to keep up.`,
+`At the far end of the square, an elderly man sat hunched over a table covered in tiny brass gears. He was so engrossed in his work that he did not even glance up when they approached. His fingers, though knotted and spotted with age, moved with remarkable nimbleness, fitting each minuscule piece into place as if he were threading a needle.`,
+`“He repairs clocks that everyone else has given up on,” Grandmother whispered. “People say he can mend anything. Your grandfather’s watch was beyond hope, yet he made it tick again.”`,
+`Zara edged closer. On the table lay a pocket watch with a cracked face, its hands frozen at twenty past four. The old man finally looked up, and his expression, which had seemed so stern, softened into a smile. “Ah,” he said, holding the watch up to the lantern light. “This one is not broken. It is only waiting.” He turned a tiny dial, and the second hand gave a hesitant twitch, then another, and then began to sweep steadily around the face.`,
+`Zara gasped. Around them, the noise of the market seemed to fade away, as if the whole square were holding its breath.`],
+secs:[['Independent practice',[
+{n:'1',sk:'V',m:1,t:'mc',q:`“the old square had been <b>utterly</b> transformed” (paragraph 1). Which word is closest in meaning to <b>utterly</b>?`,opts:['slightly','completely','slowly','recently'],key:1,a:`b) completely.`,w:`The square went from “nothing but dusty paving stones” to full of stalls — a complete change.`},
+{n:'2',sk:'V',m:1,q:`Find and copy <b>one word</b> from paragraph 1 that means ‘put together quickly from whatever was available; not permanent’.`,a:`makeshift`,w:`“dozens of <b>makeshift</b> stalls”: they appear at dusk and weren’t there at noon, so they are temporary.`},
+{n:'3',sk:'V',m:2,q:`“She had never seen anything so <b>vibrant</b>”. What does <b>vibrant</b> mean? Give one clue from the sentence that helped you.`,a:`Bright, colourful and full of life. Clue: “saffron and scarlet silk” / “copper pots that gleamed like small suns”.`,w:`1 mark meaning; 1 mark for a clue from the sentence. The list after the colon is the clue.`},
+{n:'4',sk:'V',m:2,q:`“the crowd is <b>relentless</b>” (paragraph 2). What does <b>relentless</b> mean, and what clue does the writer give?`,a:`Never stopping / constant. Clue: the writer explains it straight after the dash: “it never stops moving”.`,w:`1 mark meaning; 1 mark for the definition clue (or “people surged past on every side”).`},
+{n:'5',sk:'V',m:1,q:`Find and copy <b>one word</b> from paragraph 3 that means ‘so interested in something that you give it all your attention’.`,a:`engrossed`,w:`“so <b>engrossed</b> in his work that he did not even glance up” — a cause and effect clue.`},
+{n:'6',sk:'V',m:2,q:`“moved with remarkable <b>nimbleness</b>”. <b>Nimbleness</b> = <i>nimble</i> + <i>-ness</i>. What does it mean here? Give a clue from the paragraph.`,a:`Quick, light and skilful movement. Clue: “fitting each minuscule piece into place as if he were threading a needle”.`,w:`1 mark meaning; 1 mark clue. ‘-ness’ turns the adjective <i>nimble</i> into a noun: the quality of being nimble.`},
+{n:'7',sk:'V',m:1,t:'mc',q:`“fitting each <b>minuscule</b> piece into place”. Which word could replace <b>minuscule</b> without changing the meaning?`,opts:['shiny','tiny','heavy','broken'],key:1,a:`b) tiny.`,w:`Exchange test: “fitting each tiny piece into place” — it fits, and the gears are described as “tiny” earlier.`},
+{n:'8',sk:'V',m:2,q:`“Your grandfather’s watch was <b>beyond hope</b>, <b>yet</b> he made it tick again.” What does <b>beyond hope</b> mean, and what does the word <b>yet</b> show?`,a:`“Beyond hope” means it seemed impossible to fix. “Yet” shows a contrast: even though it seemed hopeless, he still fixed it.`,w:`1 mark: impossible to repair / hopeless. 1 mark: yet = but / contrast / surprise.`},
+{n:'9',sk:'V',m:2,q:`“the second hand gave a <b>hesitant</b> twitch”. What does <b>hesitant</b> suggest about how the watch started again?`,a:`It started slowly and unsurely, with small stop-start movements, as if it was not sure it could work, before it began to move steadily.`,w:`1 mark: slow / unsure / weak. 1 mark: the picture it creates — stop-start, like waking up, before moving “steadily” (the contrast).`},
+{n:'10',sk:'V',m:1,q:`The old man’s expression “<b>softened</b> into a smile”. What does <b>softened</b> suggest about how his face changed?`,a:`His face became kinder and gentler, less stern.`,w:`“Softened” contrasts with “stern”: his hard expression became warm and friendly.`}]]]};
+
+const WARM2=[['unhappy','not happy'],['rebuild','to build again'],['misread','to read something wrongly'],['preview','to see before'],['hopeless','without hope'],['careful','full of care'],['dangerous','full of danger'],['kindness','the state of being kind']];
+const WARM2OPTS=[2,7,6,3,1,5,0,4].map(i=>WARM2[i][1]);
+const GUIDED2=[
+{n:'a',q:`The desert was <b>arid</b>; there had been no rain for months. What does <b>arid</b> mean, and which clue type helped?`,a:`Very dry. Clue type: <b>definition</b> (explained after the semicolon).`,w:`“no rain for months” tells you what arid means.`},
+{n:'b',q:`Unlike his <b>gregarious</b> sister, who loved parties, Tom was shy. What does <b>gregarious</b> mean?`,a:`Sociable; loves being with people. Clue type: <b>opposite</b>.`,w:`“Unlike… Tom was shy” — so his sister is the opposite of shy. “Loved parties” helps too.`},
+{n:'c',q:`She bought several <b>citrus</b> fruits, such as lemons, limes and oranges. What are <b>citrus</b> fruits?`,a:`Sour, juicy fruits like lemons. Clue type: <b>example</b>.`,w:`“such as” introduces examples.`},
+{n:'d',q:`The puppy was so <b>lethargic</b> after its walk that it slept all afternoon. What does <b>lethargic</b> mean?`,a:`Very tired, with no energy. Clue type: <b>cause and effect</b>.`,w:`so lethargic → slept all afternoon.`},
+{n:'e',q:`He felt <b>immense</b> relief — a huge weight had been lifted. What does <b>immense</b> mean?`,a:`Very big, huge. Clue type: <b>synonym</b>.`,w:`“huge” means the same thing.`}];
+const SELF2=['find clue words around a new word','name the five clue types','use prefixes and suffixes to work out a meaning','check my meaning with the exchange test','say what a word suggests, not just what it means'];
+
+/* ================= AUTO-MARKING RUBRICS =================
+ Each point: [regex source, tip shown when the point is missing].
+ type 'pts' (default): 1 mark per point found, capped at q.m.
+ type 'all': every point needed for the mark(s).
+ type 'count': count matching items, map to marks.
+ own: true = copying a long run of words from the text caps the mark at 1. */
+const RUB={
+'diagnostic-1':{pts:[['island','Say where she was going: the island.']]},
+'diagnostic-2':{pts:[['thin','One change: he was thinner.'],['tall','Another change: he seemed taller.'],['stick|cane','Another change: the walking stick.']],cap:2,anyOf:true},
+'diagnostic-3':{pts:[['float','Glass floats.'],['ship|bottle','A ship in a bottle.'],['map','Faded maps.']],cap:2,anyOf:true},
+'diagnostic-4':{pts:[['eleven|\\b11\\b','The text gives a number: eleven years.']]},
+'diagnostic-6':{pts:[['bracing','Copy the exact word: “bracing”.']]},
+'diagnostic-7':{pts:[['heavy|hard|strong|powerful|forceful|intense|lots of rain','Say what kind of rain it was: heavy / hard.'],['loud|noisy|noise|repeat|again|over and over|hammer|bang|pound|hit|knock|violent|blow','Link it to a hammer: loud, repeated, hard hits.']]},
+'diagnostic-8':{pts:[['scared|afraid|nervous|frighten|anxious|worried|uncomfortable|fear|terrified|uneasy|panic','Name the feeling (scared, nervous…).'],['grip|knuckle|white|never liked boats','Add a short quotation that proves it.']]},
+'diagnostic-9':{pts:[['nervous|afraid|scared|worried|frighten|fear|anxious|uneasy','Say that the mother is nervous too.'],['hid|hiding|pretend|reassur|calm|comfort|cheer|brave|cover|act(ing)? happy|put on','Explain that she hides it to make Maya feel better.']]},
+'diagnostic-10':{pts:[['calm|safe|relax|better|comfort|less (worried|nervous|scared|afraid)|relie|happy|at home','Say how Maya felt (calmer, safer).'],['smell|same|familiar|always|love|miss|known','Give the reason: he smelled the same as always, which felt familiar.']]},
+'diagnostic-11':{pts:[['sad|miss|lonely|grie|upset|thoughtful|emotional|sorrow|heartbroken','Name his feeling (sad, missing her).'],['paus|drift|eyes|window|used to say|heartbeat','Use a quotation as evidence.'],['remember|memor|thinking (of|about)|lost in|as if|looks? away|looked away|died|dead|passed away|no longer|not (alive|here) any|gone|in the past|reminisc','Explain HOW the quote shows the feeling, e.g. he pauses and looks away as if remembering her; “used to say” suggests she has died.']]},
+'diagnostic-12b':{pts:[['tall|thin|white|top|stand|upright|narrow|straight','Describe its shape, colour or position (tall, white, on top).'],['alone|single|only one|small|tiny|far|flame|bright|glow|shin|special|cos(y|ie)|warm|celebrat','Add a second idea: it stands alone, looks small from far away, or its light is like a flame.']]},
+'diagnostic-13':{pts:[['personif','Name the technique: personification.'],['threat|scar|creep|danger|tens|heavy|trap|fear|frighten|ominous|mood|trying to (get|come) in|claustro|uneas|suspense|menac|alive|watch','Explain the EFFECT: the darkness feels heavy and threatening, as if trying to get in. “Gives more detail” is too general.']]},
+'diagnostic-14':{pts:[['heart ?beat','Find the earlier line: the grandmother said the lighthouse “had a heartbeat”.'],['pulse|alive|living|understand|realis|realiz|now (she )?(knows|sees|gets)|same (as|thing|idea)|like a heart|steady|rhythm|means','Explain the link: a pulse IS a heartbeat, so Maya now understands what her grandmother meant.']]},
+'diagnostic-15':{pts:[['tension|suspense|shock|surpris|tense|dramatic|cliff|hook|interest|attention|curious|curiosity|excit|mystery|worr','Say the effect on the reader (tension, shock, suspense).'],['stand(s)? out|on its own|alone|separate|turning point|sudden|stops?\\b|stopped|mirror|emphasi|important|pause|change|short (and|so)|break','Explain WHY a one-line paragraph does that: it stands out, it is the turning point, it stops suddenly just like the light.']]},
+'diagnostic-16':{pts:[['climb|go up|tower|lamp room|fix|turn (it )?on|restart|switch|light|open|repair|top','Make a prediction (she will climb to the lamp room to restart the light).'],['key|boat|ship|lifted|hook|stairs|crept|jumper|beam stopped','Back it up with evidence from the text: she took the iron key, and she is worried about boats out at sea.']]},
+'lesson-1-1':{pts:[['eighteen|\\b18\\b','Scan for the number of floors.']]},
+'lesson-1-2':{pts:[['2019','Scan for a year.']]},
+'lesson-1-3':{pts:[['chef|cook','His job: head chef.']]},
+'lesson-1-4':{pts:[['park|garden|window box','Reason 1: London is full of parks, gardens and window boxes.'],['variet|different (kind|type|flower|plant)|more (kinds|types|flowers)|one crop|many (kinds|types|different)|lots of (different|kinds)','Reason 2: there is more VARIETY of flowers than on a one-crop farm. Parks and gardens together count as only one reason.']]},
+'lesson-1-5':{pts:[['sting|stung','Worry 1: guests might be stung.'],['expensive|cost|money|price|afford','Worry 2: the hives might be too expensive.']]},
+'lesson-1-6':{pts:[['fly up|upward|go up|goes up|rise|high|into the (air|sky)|climb','Say that bees fly upwards when they leave the hive.'],['above|over (people|their|everyone|anyone|our)|high over|cross|road|street','Say that they are already high above people when they cross the street.']],own:true},
+'lesson-1-8':{type:'count',items:[['yog','Drizzled over breakfast yoghurt.'],['cake','Baked into a honey cake.'],['dressing|salad','Mixed into salad dressings.']],map:[[3,2],[2,1]]},
+'lesson-1-9':{pts:[['enough flowers|not enough|run out|too few|flowers to go round|less flowers|fewer flowers|share','Problem: there may not be enough flowers.'],['wild|bumble|less food|food for','Result: wild bees such as bumblebees will have less food.']]},
+'lesson-1-10':{pts:[['plant|lavender|thyme|sunflower|pots|flower','They planted forty pots of flowers on the roof terrace.']]},
+'lesson-1-11':{pts:[['twelf|twelth|1/12|12th|twelve','About a twelfth of a teaspoon.']]},
+'lesson-1-13':{pts:[['air.?condition|pigeon','Copy the phrase “where most people see only air-conditioning units and pigeons”.']]},
+'lesson-2-2':{pts:[['makeshift','Copy the one word: “makeshift”.']]},
+'lesson-2-3':{pts:[['bright|colou?r|lively|full of life|vivid|exciting|energ|bold|alive|dazzl|beautiful','Give the meaning: bright, colourful, full of life.'],['saffron|scarlet|silk|gleam|glossy|suns?\\b|copper|lantern|pyramid|dates','Quote a clue from the sentence, e.g. “saffron and scarlet silk” or “gleamed like small suns”.']]},
+'lesson-2-4':{pts:[['never (stop|end)|non.?stop|constant|endless|(doesn.?t|does not|won.?t) stop|keeps? (going|moving)|continu|without (stopping|a break|end)|unstoppable|all the time|always moving','Give the meaning: never stopping, constant.'],['never stops moving|dash|surged|every side|stops moving','Name the clue: the writer explains it after the dash — “it never stops moving”.']]},
+'lesson-2-5':{pts:[['engross','Copy the one word: “engrossed”.']]},
+'lesson-2-6':{pts:[['quick|fast|speed|skil|agil|nimble|deft|dext|light|nifty|precise|careful|neat|eas(e|y|ily)|smooth|swift|good with','Give the meaning: quick, light, skilful movement.'],['needle|minuscule|tiny|fitting|piece|gear|thread','Quote a clue: “fitting each minuscule piece… as if he were threading a needle”.']]},
+'lesson-2-8':{pts:[['(could|can)\\W*(no|n.?)t be (fixed|repaired|mended|saved)|cannot be (fixed|repaired|mended|saved)|impossible|hopeless|no hope|too broken|unfix|irrepar|no chance|nobody could|not fixable|broken (forever|for good|completely)|given up','Explain “beyond hope”: it seemed impossible to fix.'],['but|however|even though|despite|although|contrast|still|surpris|in spite|anyway|opposite','Explain “yet”: it shows a contrast — BUT he still fixed it.']]},
+'lesson-2-9':{pts:[['slow|unsure|uncertain|weak|nervous|gentl|small|tiny|hesitat|wobbl|shaky|not sure|unsteady|careful|reluctant|struggl|stop.{0,12}start','Say what it suggests: it started slowly and unsurely.'],['then|before|steady|steadily|at first|began|waking|wake|coming (back )?to life|alive|gradual|bit by bit|little by little|stop.{0,12}start|like it was|as if','Describe the picture: stop-start at first, like waking up, before it moved steadily.']]},
+'lesson-2-10':{pts:[['kind|gentl|friendl|warm|nice|less (stern|strict|serious|harsh|angry)|relax|happ|calm|soft|smil|welcom','Say how it changed: his face became kinder and gentler, less stern.']]},
+'lesson-1-14 ★':{type:'all',pts:[['tiny|small|little|twelf|twelth|teaspoon|not (much|a lot)','Say what he learned: one bee makes only a tiny amount of honey.'],['precious|valuabl|special|hard work|effort|many bees|lots of bees|important|worth|rare|waste|appreciat|careful|value|treasure','Explain WHY that makes him careful: every drop is the work of many bees, so it is precious. Only repeating the fact is not enough.']]}
+};
+const SKILL_TIPS={R:['Retrieval','Re-read Lesson 1: underline the key word, find the paragraph, give exactly the number of points asked for.'],
+V:['Vocabulary','Use the words around a word as clues, and say what it SUGGESTS, not just what it means. (Lesson 2)'],
+I:['Inference','Use P-E-E: make your point, add a short quotation, then EXPLAIN how the quotation shows it. (Lessons 3–4)'],
+L:['Language','Name the technique, then explain its EFFECT on the reader (what it makes you feel or imagine). (Lessons 7–8)'],
+S:['Structure','Say what the writer did, then WHY: what it does to the reader at that point in the story. (Lesson 6)'],
+P:['Prediction','Every prediction needs evidence from the text: “because she took the key…”.']};
+
+/* ================= STATE ================= */
+const KEY='rc-course-v1';
+const blank=()=>({ans:{},marks:{},open:{},chk:{}});
+let ALL={cur:null,people:{}};
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');if(raw.people)ALL=raw;else if(raw.ans){const n=raw.name||'Student';delete raw.name;ALL={cur:n,people:{[n]:raw}}}}catch(e){}
+let S=(ALL.cur&&ALL.people[ALL.cur])||ALL.anon||blank();
+const save=()=>{if(ALL.cur)ALL.people[ALL.cur]=S;else ALL.anon=S;try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}queueSync()};
+window.claude?.hot?.snapshot?.(()=>ALL);
+const PDF={plan:'pdf/Course_Plan.pdf',diagS:'pdf/Diagnostic_Test_student.pdf',diagA:'pdf/answers-0c75434aba98/Diagnostic_Test_with_answers.pdf',l1S:'pdf/Lesson1_student.pdf',l1A:'pdf/answers-0c75434aba98/Lesson1_with_answers.pdf',l2S:'pdf/Lesson2_student.pdf',l2A:'pdf/answers-0c75434aba98/Lesson2_with_answers.pdf'};
+const TITLES={diagnostic:'Diagnostic test','lesson-1':'Lesson 1 · Finding the facts','lesson-2':'Lesson 2 · Word detective'};
+/* ---- shared results (db) ---- */
+let DB=null,ME={owner:false},RES=[],FB={},dbState='local',unsubR=null,unsubF=null;
+const slugN=n=>[...n.trim().toLowerCase().replace(/\s+/g,'-')].map(c=>/[a-z0-9_-]/.test(c)?c:'~'+c.codePointAt(0).toString(16)).join('').slice(0,120)||'student';
+const docId=(n,t)=>slugN(n)+'__'+t;
+const lastSent={};let chain=Promise.resolve(),timer=null;
+function payload(t){const d=TESTS[t],s=scoreOf(d),pre=t+'-',pick=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>k.startsWith(pre)));
+ const answers=d.secs.flatMap(([,qs])=>qs.map(q=>{const id=`${t}-${q.n}`;let a=q.t==='mc'?(S.ans[id]!=null&&S.ans[id]!==''?q.opts[+S.ans[id]]:''):q.t==='tf'?q.items.map((it,i)=>S.ans[`${id}-${i}`]||'-').join(' '):q.t==='order'?q.items.map((it,i)=>S.ans[`${id}-${i}`]||'-').join(' '):(S.ans[id]||'');return{n:q.n,q:q.q.replace(/<[^>]+>/g,''),a,m:autoMark(t,q),max:q.m}}));
+ const out={student:ALL.cur,lesson:t,title:TITLES[t],got:s.got,total:d.total,done:s.done,n:s.n,answered:s.ans,by:s.by,answers,raw:{ans:pick(S.ans),marks:pick(S.marks),open:pick(S.open)}};
+ if(t==='lesson-1'){out.selfcheck=SELF.map((x,i)=>[x,S.chk?.[i]??null]);out.warm=WARM.filter((w,i)=>S.ans['w-'+i]===w[1]).length}
+ if(t==='lesson-2'){out.selfcheck=SELF2.map((x,i)=>[x,S.chk?.['l2-'+i]??null]);out.warm=WARM2.filter((w,i)=>S.ans['w2-'+i]===w[1]).length}
+ return out}
+function queueSync(){if(!DB||!ALL.cur)return;clearTimeout(timer);timer=setTimeout(syncNow,1500)}
+function syncNow(){Object.keys(TESTS).forEach(t=>{const p=payload(t);if(!p.answered)return;const id=docId(ALL.cur,t),key=JSON.stringify(p);if(lastSent[id]===key)return;
+ chain=chain.then(()=>DB.doc('results/'+id).set({...p,updatedAt:Date.now()})).then(()=>{lastSent[id]=key;setSync('cloud')}).catch(e=>{setSync(e&&e.code==='invalid_argument'?'denied':'local')})})}
+function setSync(s){dbState=s;document.querySelectorAll('.sync').forEach(el=>{el.textContent=syncText();el.dataset.s=s})}
+const syncText=()=>dbState==='cloud'?'✓ Saved on this device':dbState==='denied'?'Saved on this device only (this account can’t share results)':DB?'Saving…':'Saved on this device';
+async function pullMine(){if(!DB||!ALL.cur)return;let changed=false;for(const t of Object.keys(TESTS)){try{const sn=await DB.doc('results/'+docId(ALL.cur,t)).get();if(!sn.exists)continue;const r=sn.data().raw||{};const has=Object.keys(S.ans).some(k=>k.startsWith(t+'-'));if(!has&&r.ans){Object.assign(S.ans,r.ans);Object.assign(S.marks,r.marks||{});Object.assign(S.open,r.open||{});changed=true}}catch(e){}}
+ if(changed){ALL.people[ALL.cur]=S;try{localStorage.setItem(KEY,JSON.stringify(ALL))}catch(e){}go()}}
+async function loadFeedback(){const box=document.getElementById('fb');if(!box||!DB||!ALL.cur)return;try{const sn=await DB.doc('feedback/'+docId(ALL.cur,cur)).get();if(sn.exists&&sn.data().text){box.classList.remove('hide');box.querySelector('p').textContent=String(sn.data().text)}}catch(e){}}
+function watchAll(){if(unsubR||!DB)return;unsubR=DB.collection('results').onSnapshot(s=>{RES=s.docs.map(d=>({id:d.id,...d.data()}));drawParent()},()=>{unsubR=null});
+ unsubF=DB.collection('feedback').onSnapshot(s=>{FB={};s.docs.forEach(d=>FB[d.id]=d.data());drawParent()},()=>{})}
+function localDB(){const K='rc-localdb-v1',subs={};const rd=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
+ const snap=c=>{const a=rd();return{docs:Object.keys(a).filter(p=>p.startsWith(c+'/')).map(p=>({id:p.slice(c.length+1),data:()=>a[p]}))}};
+ return{doc:p=>({get:async()=>{const a=rd();return{exists:p in a,data:()=>a[p]}},set:async v=>{const a=rd();a[p]=v;localStorage.setItem(K,JSON.stringify(a));(subs[p.split('/')[0]]||[]).forEach(f=>f(snap(p.split('/')[0])))}}),
+  collection:c=>({onSnapshot:f=>{(subs[c]=subs[c]||[]).push(f);setTimeout(()=>f(snap(c)));return()=>{subs[c]=subs[c].filter(x=>x!==f)}}})}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(async()=>{await new Promise(r=>setTimeout(r));ME.owner=true;DB=localDB();
+ setSync(DB?'local':'local');if(DB){await pullMine();queueSync();if(ME.owner&&UNLOCK)watchAll();loadFeedback()}drawParent()})();
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TESTS={diagnostic:DIAG,'lesson-1':L1,'lesson-2':L2};
+const SELF=['skim a text and say what it is about in one sentence','scan quickly for a key word, name or number','spot synonyms between the question and the text','give the exact number of points the question asks for','answer in my own words without copying'];
+const GLYPH=['?','Find','Aa','Hmm','PEE','✓','Sum','Build','Words','Like…','✓','Why?','Fact','A|B','Exam','★'];
+
+/* ================= HELPERS ================= */
+const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${on?'#F2B33D':'rgba(150,160,175,.35)'}"/></svg>`;
+const starsOf=p=>p>=80?3:p>=60?2:p>0?1:0;
+const starRow=n=>`<span class="stars" aria-label="${n} of 3 stars">${[0,1,2].map(i=>star(i<n)).join('')}</span>`;
+const ring=(p,size)=>{const r=42,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="11"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="#F2B33D" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="600" fill="#fff">${p}%</text></svg>`};
+const passage=(d,sub)=>`<div class="passage"><h3>${d.title}</h3>${sub?`<p class="sub">${sub}</p>`:''}${d.paras.map((p,i)=>`<p><i class="n">${i+1}</i><span>${p}</span></p>`).join('')}<span class="src">Written for this course. Numbers show paragraphs.</span></div>`;
+const AUTO=['mc','tf','order'];
+
+const norm=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/[’‘]/g,"'").toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+const GRAMS={};
+const copiedFrom=(txt,t)=>{if(!GRAMS[t]){const g=new Set();TESTS[t].paras.forEach(p=>{const w=norm(p);for(let i=0;i+7<=w.length;i++)g.add(w.slice(i,i+7).join(' '))});GRAMS[t]=g}const w=norm(txt);for(let i=0;i+7<=w.length;i++)if(GRAMS[t].has(w.slice(i,i+7).join(' ')))return true;return false};
+function rubMark(t,q){
+ const id=`${t}-${q.n}`,r=RUB[id],raw=String(S.ans[id]||'');if(!r||!raw.trim())return null;
+ const txt=raw.replace(/[’‘]/g,"'"),test=s=>new RegExp(s,'i').test(txt);let got=[],miss=[];
+ if(r.type==='count'){r.items.forEach(p=>(test(p[0])?got:miss).push(p));let m=0;for(const [k,v] of r.map)if(got.length>=k){m=v;break}return{m,miss:m<q.m?miss:[],copied:false}}
+ r.pts.forEach(p=>(test(p[0])?got:miss).push(p));
+ let m=r.type==='all'?(miss.length?0:q.m):Math.min(r.cap||q.m,got.length,q.m),copied=false;
+ if(r.own&&m>1&&copiedFrom(txt,t)){m=1;copied=true}
+ if(m===q.m&&!copied)miss=[];else if(r.anyOf)miss=miss.slice(0,q.m-m);
+ return{m,miss,copied}}
+function markHTML(t,q){
+ const r=rubMark(t,q);if(!r)return '';const full=r.m===q.m;
+ return `<div class="mres ${full?'good':'lost'}"><b>${full?'Full marks! ':'Your mark: '}${r.m}/${q.m}</b>${r.copied?`<p>You copied the words from the text. This question says <b>in your own words</b>, so the mark is capped at 1. Say the same idea differently.</p>`:''}${r.miss.length?`<p style="margin:.4em 0 .2em"><b>To get full marks:</b></p><ul>${r.miss.map(p=>`<li>${p[1]}</li>`).join('')}</ul>`:''}</div>`}
+function autoMark(t,q){
+ const id=`${t}-${q.n}`;
+ if(q.t==='mc'){if(S.ans[id]==null||S.ans[id]==='')return null;return S.ans[id]==String(q.key)?1:0}
+ if(q.t==='tf'){let c=0,a=0;q.items.forEach((it,i)=>{const v=S.ans[`${id}-${i}`];if(v)a++;if(v===(it[1]?'T':'F'))c++});if(a<q.items.length)return null;return c===4?2:c>=2?1:0}
+ if(q.t==='order'){const v=q.items.map((_,i)=>+S.ans[`${id}-${i}`]||0);if(v.some(x=>!x))return null;return v.every((x,i)=>x===q.key[i])?1:0}
+ const r=rubMark(t,q);return r?r.m:null;
+}
+const answered=(t,q)=>{const id=`${t}-${q.n}`;if(q.t==='tf'||q.t==='order')return q.items.some((_,i)=>S.ans[`${id}-${i}`]);return !!String(S.ans[id]??'').trim()};
+function scoreOf(d){let got=0,done=0,n=0,ans=0,by={},lost=[];d.secs.forEach(([,qs])=>qs.forEach(q=>{n++;if(answered(d.id,q))ans++;const m=S.open[`${d.id}-${q.n}`]?autoMark(d.id,q):null;const k=q.sk||'R';by[k]=by[k]||[0,0];by[k][1]+=q.m;if(m!=null){done++;got+=m;by[k][0]+=m;if(m<q.m)lost.push([q,m])}}));return{got,done,n,ans,by,lost,pct:Math.round(got/d.total*100)}}
+
+function qHTML(t,q){
+ const id=`${t}-${q.n}`;let body='';
+ if(q.t==='mc') body=`<div class="opt">${q.opts.map((o,i)=>`<label><input type="radio" name="${id}" id="${id}-o${i}" data-id="${id}" value="${i}" ${S.ans[id]==String(i)?'checked':''}> <span><b>${'abcd'[i]})</b> ${o}</span></label>`).join('')}</div>`;
+ else if(q.t==='tf') body=`<div class="scroll" style="box-shadow:none;border:2px solid var(--line)"><table class="tf"><thead><tr><th>Statement</th><th>True</th><th>False</th></tr></thead><tbody>${q.items.map((it,i)=>`<tr><td>${'abcd'[i]}) ${it[0]}</td>${['T','F'].map(v=>`<td><input type="radio" name="${id}-${i}" id="${id}-${i}${v}" data-id="${id}-${i}" value="${v}" ${S.ans[`${id}-${i}`]===v?'checked':''} aria-label="${v==='T'?'True':'False'}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ else if(q.t==='order') body=`<div class="chk">${q.items.map((it,i)=>`<div class="r" style="box-shadow:none;background:var(--paper)"><span style="flex:1 1 200px">${it}</span><select id="${id}-${i}" data-id="${id}-${i}" aria-label="Order of: ${it}"><option value="">–</option>${[1,2,3,4].map(k=>`<option ${S.ans[`${id}-${i}`]==k?'selected':''}>${k}</option>`).join('')}</select></div>`).join('')}</div>`;
+ else body=`<textarea id="${id}" data-id="${id}" rows="${q.m>2?4:2}" placeholder="Write your answer here…">${esc(S.ans[id])}</textarea>`;
+ const auto=AUTO.includes(q.t);
+ return `<div class="q ${qState(t,q)}" id="box-${id}"><div class="h"><span class="qn">${q.n}</span><div class="qt">${q.q}</div><span class="mk">${q.m} mark${q.m>1?'s':''}</span></div>${body}
+ <div class="tools"><button class="soft" data-show="${id}">${S.open[id]?'Hide answer':'Check answer'}</button><span id="res-${id}">${S.open[id]&&auto?resHTML(t,q):''}</span></div>
+ <div class="model ${S.open[id]?'show':''}" id="m-${id}">${auto||!TESTS[t]?'':`<div id="mr-${id}">${markHTML(t,q)}</div>`}<b>Model answer:</b> ${q.a}<div class="why"><b>Why:</b> ${q.w}</div>
+ ${auto||!TESTS[t]?'':`<p class="note">Marked by the computer, which looks for the key ideas in the mark scheme. If you think it missed something in your answer, show Dad.</p>`}</div></div>`;
+}
+const qState=(t,q)=>{if(!TESTS[t]||!S.open[`${t}-${q.n}`])return'';const m=autoMark(t,q);return m==null?'':m===q.m?'full':'part'};
+const resHTML=(t,q)=>{const m=autoMark(t,q);return m==null?'':`<span class="${m===q.m?'ok':'no'}">${m===q.m?'Correct! ':''}${m}/${q.m} marks</span>`};
+
+function workOn(s){
+ if(!s.lost.length)return s.done?'<p style="margin-top:10px"><b style="color:#7fe6d8">No marks lost so far. Brilliant!</b></p>':'';
+ const sk={};s.lost.forEach(([q,m])=>{const k=q.sk||'R';sk[k]=(sk[k]||0)+(q.m-m)});
+ const weak=Object.keys(sk).sort((a,b)=>sk[b]-sk[a]);
+ return `<div class="workon"><h3>What to work on</h3>${weak.map(k=>`<p><b>${SKILL_TIPS[k][0]}</b> (−${sk[k]}): ${SKILL_TIPS[k][1]}</p>`).join('')}<p style="margin-top:8px"><b>Questions to look at again:</b> ${s.lost.map(([q,m])=>`<a href="#${cur}" data-jump="box-${TESTS[cur]?.id||''}-${q.n}">Q${q.n} (${m}/${q.m})</a>`).join(' · ')}</p></div>`}
+function scoreCard(d){
+ const s=scoreOf(d),all=s.done===s.n;
+ const next=d.id==='lesson-2'?(s.got>=12?'Excellent! Lesson 3 is next.':s.got>=9?'Good work. Re-do the questions you missed with CLUES.':'Practise the five clue types with a few new sentences before Lesson 3.'):d.id==='lesson-1'?(s.got>=16?'Excellent! You are ready for Lesson 2.':s.got>=12?'Good work. Look again at any question you missed, using FIND.':'Practise the FIND routine on one more short article before Lesson 2.')
+  :(s.got>=24?'Secure. You can move faster through the course.':s.got>=15?'Developing. Follow the lessons in order and give extra time to your weakest skill.':'Let’s take it step by step: one lesson a week, with extra practice.');
+ let prof='';
+ if(d.id==='diagnostic')prof=`<h3 style="color:#fff;margin-top:14px">My skills</h3><div class="prof">${Object.keys(SK).map(k=>{const [g,t]=s.by[k]||[0,1];const p=Math.round(g/t*100);return`<div class="row"><span>${SK[k]}</span><div class="tr"><i class="${p<60?'low':''}" style="width:${p}%"></i></div><span>${g}/${t}</span></div>`}).join('')}</div>`;
+ return `<div class="score" id="score-${d.id}"><div style="text-align:center"><div class="big">${s.got}/${d.total}</div>${starRow(all?starsOf(s.pct):0)}<p style="font-size:14px">${s.done} of ${s.n} checked</p></div>
+ <div><p><b style="color:#fff">${all?'Next step: ':'Almost there: '}</b>${all?next:'answer every question, then press “Check answer” on each one. Your score and stars appear as you check.'}</p>${prof}${workOn(s)}
+ <p style="margin-top:12px"><button class="ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" data-copy="${d.id}">Copy my results</button> <span id="cp-${d.id}"></span></p></div></div>`;
+}
+function refresh(t){
+ const d=TESTS[t];if(!d)return;
+ const el=document.getElementById('score-'+t);if(el)el.outerHTML=scoreCard(d);
+ const s=scoreOf(d);const pb=document.getElementById('pb');if(pb){pb.querySelector('i').style.width=Math.round(s.ans/s.n*100)+'%';pb.querySelector('span').textContent=`${s.ans}/${s.n} answered · ${s.done} checked`}
+ d.secs.forEach(([,qs])=>qs.forEach(q=>{const b=document.getElementById(`box-${t}-${q.n}`);if(b){b.classList.remove('full','part');const c=qState(t,q);if(c)b.classList.add(c);const r=document.getElementById(`res-${t}-${q.n}`);if(r&&AUTO.includes(q.t)&&S.open[`${t}-${q.n}`])r.innerHTML=resHTML(t,q);const mr=document.getElementById(`mr-${t}-${q.n}`);if(mr)mr.innerHTML=markHTML(t,q)}}));
+}
+const progBar=d=>{const s=scoreOf(d);return `<div class="pbar" id="pb"><div class="tr"><i style="width:${Math.round(s.ans/s.n*100)}%"></i></div><span>${s.ans}/${s.n} answered · ${s.done} checked</span></div><small class="sync" style="color:var(--soft);font-size:13px">${syncText()}</small>`};
+const secH=(n,t,id)=>`<div class="sec-h" id="${id}"><span class="n">${n}</span><h2>${t}</h2></div>`;
+const ICON_PRINT='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>';
+const whoBox=()=>ALL.cur?'':`<section class="band" style="background:var(--sunbg);padding-block:18px"><div class="wrap"><div class="hello" style="color:var(--sunink)"><span>Who is reading? Choose your name first so your answers are saved.</span> ${Object.keys(ALL.people).map(n=>`<button class="soft" data-pick="${esc(n)}" style="background:var(--card);color:var(--tealink);border-color:var(--teal);min-height:44px">${esc(n)}</button>`).join(' ')} <input type="text" id="nm" placeholder="Type your name" autocomplete="given-name" aria-label="Your name" style="background:var(--card);color:var(--ink);border-color:var(--line)"> <button data-setname style="background:var(--teal);border-color:var(--teal);color:#fff;min-height:44px">Start</button></div></div></section>`;
+const fab=()=>`<button class="fab" data-sheet>Read the text</button>`;
+
+/* ================= PAGES ================= */
+const heroArt=`<svg class="hero-art" viewBox="0 0 520 380" role="img" aria-label="An open book with a magnifying glass finding a highlighted word">
+<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0e9" stop-opacity=".8"/><stop offset="1" stop-color="#6fd3c5" stop-opacity=".35"/></linearGradient></defs>
+<circle cx="440" cy="70" r="34" fill="#F2B33D"/><circle cx="440" cy="70" r="50" fill="#F2B33D" opacity=".18"/>
+<ellipse cx="260" cy="338" rx="220" ry="22" fill="#0f2238" opacity=".7"/>
+<path d="M40 300 Q150 270 258 300 L258 80 Q150 50 40 80Z" fill="#f4f8fb"/><path d="M480 300 Q370 270 262 300 L262 80 Q370 50 480 80Z" fill="#fff"/>
+<path d="M40 300 Q150 270 258 300 L258 312 Q150 284 40 314Z" fill="#E76F51"/><path d="M480 300 Q370 270 262 300 L262 312 Q370 284 480 314Z" fill="#f08c72"/>
+<path d="M258 80 L262 80 L262 312 L258 312Z" fill="#9fb3c6"/>
+${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="66" y="${104+i*20}" width="${150-(i%3)*22}" height="7" rx="3.5" fill="#c3d0dc"/><rect x="290" y="${104+i*20}" width="${160-(i%4)*18}" height="7" rx="3.5" fill="#c3d0dc"/>`).join('')}
+<rect x="66" y="182" width="72" height="12" rx="4" fill="#F2B33D"/><rect x="304" y="142" width="86" height="12" rx="4" fill="#ff8a6e" opacity=".85"/><rect x="300" y="222" width="64" height="12" rx="4" fill="#2A9D8F" opacity=".8"/>
+<g transform="rotate(-18 360 170)"><rect x="400" y="230" width="26" height="110" rx="12" fill="#2A9D8F"/><rect x="400" y="230" width="9" height="110" rx="4" fill="#56c2b4"/></g>
+<circle cx="345" cy="160" r="74" fill="url(#gl)" stroke="#2A9D8F" stroke-width="14"/>
+<text x="345" y="172" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="40" font-weight="600" fill="#1F3A5F">FIND</text>
+<path d="M305 120 q16 -18 40 -20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
+<path d="M95 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#F2B33D"/><path d="M180 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#9fe3d9"/>
+</svg>`;
+
+function restoreFrom(text){
+ let t=null,filled=0,tests=new Set();
+ for(const raw of String(text).split(/\r?\n/)){
+  const line=raw.trim();if(!line)continue;
+  if(!/^Q/i.test(line)&&/:/.test(line)){t=/diagnostic/i.test(line)?'diagnostic':/lesson\s*2/i.test(line)?'lesson-2':/lesson\s*1/i.test(line)?'lesson-1':t;continue}
+  const m=line.match(/^Q\s*([0-9]+[a-z]?(?:\s*★)?)\s*:\s*([0-9]+|-)\s*\/\s*([0-9]+)\s*(?:[—–-]\s*(.*))?$/i);
+  if(!m||!t||!TESTS[t])continue;
+  const n=m[1].replace(/\s+/,' ').trim(),got=m[2]==='-'?null:+m[2],ans=(m[4]||'').trim();
+  const q=TESTS[t].secs.flatMap(s=>s[1]).find(x=>x.n.replace(/\s+/,' ')===n);if(!q)continue;
+  const id=`${t}-${q.n}`;
+  if(!q.t){if(ans&&!String(S.ans[id]||'').trim()){S.ans[id]=ans;S.open[id]=true;filled++;tests.add(t)}continue}
+  if(got!==q.m)continue;
+  if(q.t==='mc'&&(S.ans[id]==null||S.ans[id]==='')){S.ans[id]=String(q.key);S.open[id]=true;filled++;tests.add(t)}
+  if(q.t==='tf'&&q.items.every((_,i)=>!S.ans[`${id}-${i}`])){q.items.forEach((it,i)=>S.ans[`${id}-${i}`]=it[1]?'T':'F');S.open[id]=true;filled++;tests.add(t)}
+  if(q.t==='order'&&q.items.every((_,i)=>!S.ans[`${id}-${i}`])){q.items.forEach((_,i)=>S.ans[`${id}-${i}`]=String(q.key[i]));S.open[id]=true;filled++;tests.add(t)}
+ }
+ return{filled,tests:[...tests]};
+}
+function home(){
+ const res=Object.fromEntries(Object.keys(TESTS).map(k=>[k,scoreOf(TESTS[k])]));
+ const finished=Object.values(res).filter(s=>s.done===s.n).length;
+ const totalStars=Object.values(res).reduce((a,s)=>a+(s.done===s.n?starsOf(s.pct):0),0);
+ const coursePct=Math.round(finished/ROAD.length*100);
+ const MINS={diagnostic:'about 40 minutes','lesson-1':'about 50 minutes','lesson-2':'about 40 minutes'};const nk=Object.keys(TESTS).find(k=>res[k].done<res[k].n)||'lesson-2';const nxt=[nk,TITLES[nk],MINS[nk]];
+ const others=Object.keys(ALL.people).filter(n=>n!==ALL.cur);
+ const hi=ALL.cur&&!S.picking?`<div class="hello">Hi, ${esc(ALL.cur)}! <button data-rename aria-label="Change reader">Not ${esc(ALL.cur)}?</button></div>`:`<div class="hello"><span>Who is reading?</span> ${Object.keys(ALL.people).map(n=>`<button data-pick="${esc(n)}">${esc(n)}</button>`).join(' ')} <input type="text" id="nm" placeholder="${Object.keys(ALL.people).length?'Or a new name':'Type your name'}" autocomplete="given-name" aria-label="Your name"> <button data-setname>Start</button></div>`;
+ return `<section class="band hero"><div class="wrap"><div>${hi}<h1>Read it. Find it. Prove it.</h1><p>Your reading course: one skill at a time, a new text every lesson, and answers that show you <i>why</i>.</p>
+ <div class="ringbox">${ring(coursePct)}<div><b>${finished} of ${ROAD.length} steps done</b><span>Stars earned: ${totalStars}</span> ${star(true).replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')}</div></div>
+ <div class="next"><a class="btn big" href="#${nxt[0]}">Next: ${nxt[1]}</a><small>${nxt[2]}</small></div></div>${heroArt}</div></section>
+ <section class="band"><div class="wrap"><h2>My lessons</h2><p class="lead">Tap a lesson to start. Finish it to earn up to 3 stars. New lessons unlock here as they are added.</p>
+ <div class="cards">${ROAD.map((r,i)=>{const o=!!r[3],c=/[✓★]/.test(r[0]);const s=o&&res[r[3]];const fin=s&&s.done===s.n;const started=s&&(s.ans>0);
+ const col=c?'cN':'c'+(i%4);
+ const status=!o?'<span class="chip lock">Coming soon</span>':fin?`<span class="chip done">${s.pct}%</span>${starRow(starsOf(s.pct))}`:started?`<span class="chip wip">In progress · ${s.ans}/${s.n}</span>`:'<span class="chip go">Start</span>';
+ const lbl=r[0]==='0'?'Test':c?(r[0]==='★'?'Final':'Check'):'Lesson '+r[0];
+ return `<${o?`a href="#${r[3]}"`:'div'} class="lc ${o?'':'locked'}"><div class="art ${col}"><span class="g">${GLYPH[i]}</span><span class="nb">${lbl}</span></div><div class="bd"><b>${r[1]}</b><small>${r[2]}</small><div class="ft">${status}</div></div></${o?'a':'div'}>`}).join('')}</div></div></section>
+ <section class="band"><div class="wrap"><details class="box" id="restorebox" style="margin:0"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 18px Fredoka,sans-serif;color:var(--tealink)">Lost your answers? Restore them</summary>
+ <p>If your answers disappeared, paste the text you made with <b>Copy my results</b> here. Your answers come back for <b>${esc(ALL.cur||'')}</b> and are marked again. Answers you have already written are not replaced.</p>
+ ${ALL.cur?`<textarea id="restoretxt" rows="6" placeholder="Paste your copied results here…"></textarea><p style="margin-top:10px"><button data-restore>Restore my answers</button> <span id="restoremsg"></span></p>`:`<p class="no">Choose your name at the top of this page first.</p>`}</details></div></section>
+ <section class="band alt"><div class="wrap"><h2>How every lesson works</h2><div class="how">${[['Warm-up words','5 min'],['Learn the strategy','10 min'],['Watch an example','5 min'],['Try it together','10 min'],['Your turn','20 min'],['Check yourself','5 min']].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div></div></section>`;
+}
+
+function guideHTML(){
+ const skills=[['Retrieve','Find information stated directly in the text.','Find… / List… / Give two…'],['Vocabulary','Work out a word’s meaning from context.','What does … mean? / Find a word that means…'],['Infer','Read between the lines: feelings, motives, attitude.','How do you know…? / What does this suggest…?'],['Summarise','Main ideas, briefly, in your own words.','Summarise… / What is the main idea…?'],['Structure','How the text is organised and why.','Why does the writer begin/end…?'],['Language','How word choices create effects.','How does the writer use language to…?'],['Purpose and view','Why it was written, who for, the writer’s opinion.','What is the writer’s attitude…?'],['Compare','Ideas or methods across two texts.','Compare how… / In what ways are… similar?']];
+ return `<section class="band alt"><div class="wrap"><h2>Parents’ guide</h2><p class="lead">How the course works: British reading exams (KS3, then IGCSE) test the same eight skills again and again. The course builds them from easiest to hardest: 1 diagnostic, 12 lessons, 2 checkpoints and a final test — about 8 weeks at 2 sessions a week.</p></div></section>
+ <section class="band"><div class="wrap"><h2>The eight skills</h2><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>What it means</th><th>Exam wording to spot</th></tr></thead><tbody>${skills.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><i>${r[2]}</i></td></tr>`).join('')}</tbody></table></div>
+ <h2 style="margin-top:32px">Lesson structure</h2><div class="find">${[['Warm-up words','5 min','Key vocabulary from the text, so new words don’t block understanding.'],['Strategy','5–10 min','The how-to for today’s skill, in clear steps.'],['Worked example','5 min','A model answer with the thinking shown.'],['Guided practice','10 min','Short questions done together.'],['Independent practice','20 min','A fresh text with exam-style questions and marks.'],['Self-check','5 min','Mark with the model answers and see what to repeat.']].map((p,i)=>`<div><b class="L">${i+1}</b><b>${p[0]}</b> <small style="color:var(--soft)">· ${p[1]}</small><p style="margin:.3em 0 0">${p[2]}</p></div>`).join('')}</div>
+ <div class="grid2"><div class="box sun"><h3>When teaching</h3><ul><li><b>Read the text twice:</b> once for the idea, then with the questions.</li><li><b>Ask “how do you know?”</b> after every answer. No evidence = few marks.</li><li><b>Marks show how much to write:</b> 1 mark = one point; 2 marks = two points or point + evidence; 4+ = a short paragraph.</li><li><b>Praise the method</b>, not just the answer.</li></ul></div>
+ <div class="box teal"><h3>Every day</h3><ul><li>15–20 minutes of a book she enjoys.</li><li>Read one paragraph aloud each session.</li><li>Keep a word book: new word, meaning, own sentence.</li><li>80%+ → move on. 60–79% → move on, revisit in a week. Below 60% → repeat the strategy first.</li></ul></div></div></div></section>`;
+}
+function plan(){
+ return `<section class="band ph"><div class="wrap"><span class="tag">Parents only</span><h1>Parent area</h1><p>Results, answers and feedback for each reader, printable files with answers, and the course guide.</p></div></section><div id="parent"></div>`;
+}
+const PIN_KEY='rc-parent-open';
+let PIN=null,UNLOCK=false;try{UNLOCK=sessionStorage.getItem(PIN_KEY)==='1'}catch(e){}
+const hashPin=async p=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rc-course:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+async function loadPin(){if(!DB||!ME.owner||PIN!=null)return;try{const sn=await DB.doc('parent/pin').get();PIN=sn.exists&&sn.data().h?String(sn.data().h):'none'}catch(e){PIN='none'}drawParent()}
+const msgBox=(h,p)=>`<section class="band"><div class="wrap"><div class="box" style="max-width:560px;margin:0 auto;text-align:center"><h3>${h}</h3><p style="margin:0 auto">${p}</p></div></div></section>`;
+const fmtT=ms=>{try{return new Date(+ms).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}};
+const CHK=['Not yet','Getting there','Got it'];
+function resultCard(r){
+ const id=esc(r.id),fin=r.done===r.n,pct=Math.round((+r.got||0)/(+r.total||1)*100);
+ const skills=r.lesson==='diagnostic'&&r.by?`<div class="prof" style="margin-top:10px">${Object.keys(SK).map(k=>{const v=r.by[k]||[0,1];const p=Math.round((+v[0]||0)/(+v[1]||1)*100);return `<div class="row"><span>${SK[k]}</span><div class="tr" style="background:var(--line)"><i style="width:${p}%;background:${p<60?'var(--coral)':'var(--teal)'}"></i></div><span>${+v[0]||0}/${+v[1]||0}</span></div>`}).join('')}</div>`:'';
+ const sc=Array.isArray(r.selfcheck)?`<p style="margin:10px 0 4px"><b>Self-check</b></p><ul style="margin:0;padding-left:1.2em">${r.selfcheck.map(x=>`<li>${esc(x[0])}: <b>${x[1]==null?'—':esc(CHK[x[1]]||'')}</b></li>`).join('')}</ul>`:'';
+ const ans=Array.isArray(r.answers)?`<details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--tealink)">Show all answers</summary><div class="scroll" style="box-shadow:none;border:2px solid var(--line)"><table class="stack"><thead><tr><th>Q</th><th>Question</th><th>Answer</th><th>Marks</th></tr></thead><tbody>${r.answers.map(a=>`<tr><td>${esc(a.n)}</td><td>${esc(a.q)}</td><td>${esc(a.a)||'<i style="color:var(--soft)">no answer</i>'}</td><td>${a.m==null?'–':esc(a.m)}/${esc(a.max)}</td></tr>`).join('')}</tbody></table></div></details>`:'';
+ const fb=FB[r.id]?.text||'';
+ return `<div class="box" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><b style="font:600 19px Fredoka,sans-serif">${esc(r.title)}</b><br><small style="color:var(--soft)">Last saved ${esc(fmtT(r.updatedAt))} · ${+r.answered||0}/${+r.n||0} answered · ${+r.done||0} marked${r.warm!=null?` · warm-up words ${+r.warm}/8`:''}</small></div><div style="text-align:right"><b style="font:600 30px Fredoka,sans-serif;color:var(--tealink)">${+r.got||0}/${+r.total||0}</b><br>${fin?starRow(starsOf(pct)):'<span class="chip wip">Not finished</span>'}</div></div>${skills}${sc}${ans}
+ <p style="margin:14px 0 6px"><b><label for="fbt-${id}">Your feedback (shown under the score in the lesson)</label></b></p><textarea id="fbt-${id}" rows="2" placeholder="e.g. Great scanning! Next time give two points for 2-mark questions.">${esc(fb)}</textarea><p style="margin-top:8px"><button data-fbsave="${id}">Save feedback</button> <span id="fbs-${id}" style="font-size:14px"></span></p></div>`;
+}
+function drawParent(){
+ const el=document.getElementById('parent');if(!el)return;
+ if(!DB){el.innerHTML=msgBox('Parent area is locked','Open this page while signed in to the parent’s Claude account to see results and printable answers.');return}
+ if(!ME.owner){el.innerHTML=msgBox('This area is for parents','Keep going with your lessons!');return}
+ if(PIN==null){el.innerHTML=msgBox('Loading…','');loadPin();return}
+ if(!UNLOCK){el.innerHTML=PIN==='none'?msgBox('Create a parent PIN',`Choose a PIN (4–8 digits). You’ll need it every time you open this area, so the children can’t open it on this iPad.</p><p style="display:grid;gap:10px;max-width:260px;margin:14px auto 0"><input type="password" inputmode="numeric" id="pin1" placeholder="New PIN" aria-label="New PIN"><input type="password" inputmode="numeric" id="pin2" placeholder="Repeat PIN" aria-label="Repeat PIN"><button data-pinset>Save PIN</button><span id="pinmsg" class="no"></span>`)
+  :msgBox('Enter parent PIN',`<span style="display:grid;gap:10px;max-width:240px;margin:10px auto 0"><input type="password" inputmode="numeric" id="pin" placeholder="PIN" aria-label="Parent PIN"><button data-pinok>Open</button><span id="pinmsg" class="no"></span></span>`);return}
+ if(el.dataset.ready&&el.contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA')return;
+ el.dataset.ready=1;
+ const by={};RES.forEach(r=>{const n=r.student||'Student';(by[n]=by[n]||[]).push(r)});
+ const order=Object.keys(TESTS);
+ const res=Object.keys(by).length?Object.entries(by).map(([n,rs])=>`<div style="margin-top:22px"><h2>${esc(n)}</h2>${rs.sort((a,b)=>order.indexOf(a.lesson)-order.indexOf(b.lesson)).map(resultCard).join('')}</div>`).join(''):'<div class="box"><p style="margin:0">No results yet. They appear here as soon as a reader on this iPad starts answering.</p></div>';
+ const files=[['Course plan',null,PDF.plan],['Diagnostic test',PDF.diagS,PDF.diagA],['Lesson 1 · Finding the facts',PDF.l1S,PDF.l1A],['Lesson 2 · Word detective',PDF.l2S,PDF.l2A]];
+ el.innerHTML=`<section class="band"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Results</h2><button class="soft" data-lock>Lock parent area</button></div>${res}</div></section>
+ <section class="band alt"><div class="wrap"><h2>Printable files</h2><p class="lead">A4, same style as the printed course. “Student copy” has no answers; “With answers” adds the mark scheme on new pages.</p><div class="chk">${files.map(f=>`<div class="r"><b>${f[0]}</b><div>${f[1]?`<a class="btn" style="min-height:42px;padding:8px 16px;font-size:14px" href="${f[1]}" target="_blank" rel="noopener">Student copy</a>`:''}<a class="btn" style="min-height:42px;padding:8px 16px;font-size:14px;background:var(--coral);border-color:var(--coral)" href="${f[2]}" target="_blank" rel="noopener">${f[1]?'With answers':'Open PDF'}</a></div></div>`).join('')}</div></div></section>${guideHTML()}`;
+}
+function diag(){
+ const d=DIAG,ids=d.secs.map((s,i)=>'s'+i);
+ return `<section class="band ph"><div class="wrap"><a class="crumb" href="#home">← My lessons</a><br><span class="tag">Test · Fiction</span><h1>Diagnostic test</h1><div class="meta"><span>30 marks</span><span>about 40 minutes</span></div><p>This shows which skills are already strong and which need practice. It is not about getting everything right. Read the story once, then again with the questions. Answer everything first, then check.</p><p style="margin-top:12px"><a class="btn" style="background:#fff;border-color:#fff;color:var(--navy)" href="${PDF.diagS}" target="_blank" rel="noopener">${ICON_PRINT} Print / PDF</a></p></div></section>
+ ${whoBox()}<div class="sp"><div class="wrap">${progBar(d)}<nav class="jump" aria-label="Sections">${d.secs.map((s,i)=>`<a href="#diagnostic" data-jump="${ids[i]}">${s[0].split('—')[0].trim()}</a>`).join('')}<a href="#diagnostic" data-jump="score-diagnostic">My score</a></nav></div></div>
+ <section class="band"><div class="wrap"><div class="study"><div class="text">${passage(d)}</div><div>${d.secs.map(([h,qs],i)=>`<h3 id="${ids[i]}" style="margin-top:18px;color:var(--tealink)">${h}</h3>${qs.map(q=>qHTML(d.id,q)).join('')}`).join('')}${scoreCard(d)}<div class="box sun hide" id="fb"><h3>A message for you</h3><p></p></div></div></div></div></section>${fab()}`;
+}
+
+function lesson2(){
+ const done=S.chk||{};
+ const clues=[['C','Circle the word','Read the whole sentence, plus the one before and after.'],['L','Look for a clue','Definition, synonym, opposite, example, or cause and effect.'],['U','Use word parts','A prefix, suffix or smaller word you already know.'],['E','Exchange test','Put your meaning in place of the word. Does the sentence still make sense?'],['S','Say what it suggests','For 2-mark “suggest” questions: the meaning AND the feeling or picture it creates.']];
+ const types=[['Definition','is, means, a dash —, a colon :','The crowd was <b>relentless</b> — it never stopped moving.'],['Synonym','or, also, a word with the same meaning nearby','He felt <b>immense</b> relief, a huge weight lifted.'],['Opposite','but, unlike, however, although, yet','Unlike his <b>gregarious</b> sister, who loved parties, Tom was shy.'],['Example','such as, for example, like, including','She bought <b>citrus</b> fruits, such as lemons and limes.'],['Cause and effect','so, because, therefore, as a result','The puppy was so <b>lethargic</b> that it slept all afternoon.']];
+ return `<section class="band ph"><div class="wrap"><a class="crumb" href="#home">← My lessons</a><br><span class="tag">Lesson 2 · Vocabulary</span><h1>Word detective</h1><div class="meta"><span>Fiction</span><span>15 marks</span><span>about 40 minutes</span></div>
+ <div class="grid2" style="margin-top:10px"><p>You will meet words you don’t know. That’s normal. Good readers don’t stop: they use the <b>clues</b> the writer leaves around the word.</p>
+ <div class="box" style="margin:0;background:rgba(255,255,255,.08);box-shadow:none;color:#fff"><h3 style="color:#F2B33D">By the end I can…</h3><ul><li>spot five kinds of clue</li><li>use prefixes and suffixes</li><li>test a meaning with the exchange test</li><li>say what a word suggests</li></ul></div></div>
+ <p style="margin-top:12px"><a class="btn" style="background:#fff;border-color:#fff;color:var(--navy)" href="${PDF.l2S}" target="_blank" rel="noopener">${ICON_PRINT} Print / PDF</a></p></div></section>
+ ${whoBox()}<div class="sp"><div class="wrap">${progBar(L2)}<nav class="jump" aria-label="Sections">${[['q1','Warm-up'],['q2','Strategy'],['q3','Practice'],['q4','Your turn'],['q5','Self-check']].map(x=>`<a href="#lesson-2" data-jump="${x[0]}">${x[1]}</a>`).join('')}</nav></div></div>
+
+ <section class="band"><div class="wrap">${secH(1,'Warm-up: word parts','q1')}<p>A <b>prefix</b> goes at the start of a word, a <b>suffix</b> at the end. <b>un-</b> not · <b>re-</b> again · <b>mis-</b> wrongly · <b>pre-</b> before · <b>-less</b> without · <b>-ful</b> full of · <b>-ous</b> full of · <b>-ness</b> the state of being. Choose the meaning of each word.</p>
+ <div class="chk">${WARM2.map((w,i)=>`<div class="r"><b>${w[0]}</b><span class="wsel"><select id="w2-${i}" data-id="w2-${i}" aria-label="Meaning of ${w[0]}"><option value="">Choose a meaning…</option>${WARM2OPTS.map(o=>`<option ${S.ans['w2-'+i]===o?'selected':''}>${o}</option>`).join('')}</select><span id="w2r-${i}" style="width:20px;flex:none"></span></span></div>`).join('')}</div>
+ <p style="margin-top:12px"><button data-warm="2">Check my words</button> <span id="warmres2"></span></p></div></section>
+
+ <section class="band alt"><div class="wrap">${secH(2,'The CLUES routine','q2')}
+ <div class="find">${clues.map(f=>`<div><b class="L">${f[0]}</b><b>${f[1]}</b><p style="margin:.3em 0 0">${f[2]}</p></div>`).join('')}</div>
+ <h3>The five clue types</h3><div class="scroll"><table class="stack"><thead><tr><th>Clue type</th><th>Signal words</th><th>Example</th></tr></thead><tbody>${types.map(r=>`<tr><td><b>${r[0]}</b></td><td><i>${r[1]}</i></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+ <div class="box coral"><h3>Mistakes that lose marks</h3><ul><li>A meaning that doesn’t fit <b>this</b> sentence.</li><li>Only the meaning when the question says <b>suggest</b>: add the effect too.</li><li>Copying a phrase when it says <b>one word</b>.</li><li>Skipping the exchange test.</li></ul></div>
+ <div class="box sun"><h3>Worked example — think aloud</h3><p><i>“The ancient bridge was <b>precarious</b>; with every step, the planks creaked and swayed.”</i> What does <b>precarious</b> mean? [2 marks]</p><ol class="reveal-steps" id="we2">${[['C','The word describes the bridge.'],['L','After the semicolon the planks <u>creaked</u> and <u>swayed</u>: a cause-and-effect clue.'],['E','“The ancient bridge was <i>unsafe, likely to fall</i>.” It makes sense ✓'],['Answer','It means unsafe or likely to fall. The clue is that the planks “creaked and swayed” with every step. (1 mark meaning + 1 mark clue)']].map((s,i)=>`<li class="${i<(S.we2||1)?'':'hide'}"><b>${s[0]}:</b> ${s[1]}</li>`).join('')}</ol><button data-we2>${(S.we2||1)<4?'Next step':'Start again'}</button></div></div></section>
+
+ <section class="band"><div class="wrap">${secH(3,'Try it together','q3')}<p>Work out each bold word, then check.</p><div class="grid2">${GUIDED2.map(g=>qHTML('g2',{...g,m:1})).join('')}</div></div></section>
+
+ <section class="band alt"><div class="wrap">${secH(4,'Your turn · 15 marks','q4')}<p><b>Step 1:</b> read the story once for the general idea. <b>Step 2:</b> answer with CLUES. Answer everything first, then check.</p>
+ <div class="study"><div class="text">${passage(L2)}</div><div>${L2.secs[0][1].map(q=>qHTML(L2.id,q)).join('')}${scoreCard(L2)}<div class="box sun hide" id="fb"><h3>A message for you</h3><p></p></div></div></div></div></section>
+
+ <section class="band"><div class="wrap">${secH(5,'Self-check','q5')}<div class="chk">${SELF2.map((t,i)=>`<div class="r"><span>I can ${t}</span><div>${['Not yet','Getting there','Got it'].map((l,k)=>`<button data-chk="l2-${i}" data-v="${k}" class="${done['l2-'+i]===k?'on':''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
+ <p style="margin-top:18px"><a class="btn big" href="#home">Back to my lessons</a></p></div></section>${fab()}`;
+}
+function lesson1(){
+ const done=S.chk||{};
+ return `<section class="band ph"><div class="wrap"><a class="crumb" href="#home">← My lessons</a><br><span class="tag">Lesson 1 · Retrieval</span><h1>Finding the facts</h1><div class="meta"><span>Non-fiction</span><span>20 marks</span><span>about 50 minutes</span></div>
+ <div class="grid2" style="margin-top:10px"><p>Retrieval questions ask you to find information that is <b>written in the text</b>. The answer is there — your job is to find it fast and give it exactly.</p>
+ <div class="box" style="margin:0;background:rgba(255,255,255,.08);box-shadow:none;color:#fff"><h3 style="color:#F2B33D">By the end I can…</h3><ul><li>skim to see what a text is about</li><li>scan for a key word or number</li><li>spot when the question uses different words</li><li>give short, exact answers</li></ul></div></div><p style="margin-top:12px"><a class="btn" style="background:#fff;border-color:#fff;color:var(--navy)" href="${PDF.l1S}" target="_blank" rel="noopener">${ICON_PRINT} Print / PDF</a></p></div></div></section>
+ ${whoBox()}<div class="sp"><div class="wrap">${progBar(L1)}<nav class="jump" aria-label="Sections">${[['p1','Warm-up'],['p2','Strategy'],['p3','Example'],['p4','Your turn'],['p5','Self-check']].map(x=>`<a href="#lesson-1" data-jump="${x[0]}">${x[1]}</a>`).join('')}</nav></div></div>
+
+ <section class="band"><div class="wrap">${secH(1,'Warm-up words','p1')}<p>These words are in today’s article. Choose the right meaning for each.</p>
+ <div class="chk">${WARM.map((w,i)=>`<div class="r"><b>${w[0]}</b><span class="wsel"><select id="w-${i}" data-id="w-${i}" aria-label="Meaning of ${w[0]}"><option value="">Choose a meaning…</option>${WARMOPTS.map(o=>`<option ${S.ans['w-'+i]===o?'selected':''}>${o}</option>`).join('')}</select><span id="wr-${i}" style="width:20px;flex:none"></span></span></div>`).join('')}</div>
+ <p style="margin-top:12px"><button data-warm>Check my words</button> <span id="warmres"></span></p></div></section>
+
+ <section class="band alt"><div class="wrap">${secH(2,'The strategy','p2')}
+ <div class="grid2"><div class="box"><h3>Skim = the big picture</h3><p>Read the title, the first line of each paragraph and any bold words. Ask: what is this text about? <b>Use it before the questions.</b></p></div>
+ <div class="box"><h3>Scan = one thing, fast</h3><p>Move your eyes quickly down the page looking for one key word, a name, a number or a capital letter. <b>Use it during the questions.</b></p></div></div>
+ <h3 style="margin-top:18px">The FIND routine — for every retrieval question</h3>
+ <div class="find">${[['F','Focus on the question','Underline the key word(s) and the command word (find, list, give, copy). 2 marks = 2 things.'],['I','Identify the paragraph','Use the paragraph number if given. Questions usually follow the order of the text.'],['N','Notice the key word or a synonym','Scan for it. The text may say it differently: worried → concerns.'],['D','Do a short, exact answer','Read the sentence before and after, then write only what the question needs.']].map(f=>`<div><b class="L">${f[0]}</b><b>${f[1]}</b><p style="margin:.3em 0 0">${f[2]}</p></div>`).join('')}</div>
+ <div class="box coral"><h3>Mistakes that lose marks</h3><ul><li>Copying a whole paragraph instead of the exact answer.</li><li>Giving one point when the question says <b>two</b>.</li><li>Answering from what you already know instead of the text.</li><li>Copying when the question says <b>in your own words</b>.</li><li>Using the wrong paragraph when the question names one.</li></ul></div>
+ <h3>Question types you will meet</h3><div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Example</th><th>How to answer</th></tr></thead><tbody>${[['Find and copy','Find and copy a phrase that shows…','Copy exactly, only the words needed.'],['List / give two','Give two reasons why…','Two separate points: (1)… (2)…'],['True / false','Tick true or false.','Find the sentence. One small word (all, never, only) can make it false.'],['Multiple choice','Which meaning is closest?','Find the line, test each option, cross out the wrong ones first.'],['Complete the table','Give three ways…','Lists often come after a colon ( : ).'],['In your own words','Explain in your own words…','Find the answer, then say it differently.'],['Sequencing','Put these events in order.','Note each event’s paragraph number.']].map(r=>`<tr><td><b>${r[0]}</b></td><td><i>${r[1]}</i></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div></section>
+
+ <section class="band"><div class="wrap">${secH(3,'Watch, then try together','p3')}
+ <div class="study"><div><div class="passage"><h3>Stargazers’ Night</h3><p class="sub">School notice</p><p style="display:block"><b>Friday 14 March.</b> Join us on the school field from 7 pm to 9.30 pm for an evening under the stars. Telescopes will be provided by the Astronomy Club, but students are welcome to bring binoculars. Hot chocolate will be sold for £1 a cup, with all profits going to the library fund. Wrap up warmly: temperatures are expected to drop below 5°C. If the sky is cloudy, the event will move to the school hall, where Mr Hughes will give a talk on the planets.</p></div>
+ <div class="box sun"><h3>Worked example — think aloud</h3><p><b>Question:</b> What can students bring if they want to? [1 mark]</p><ol class="reveal-steps" id="we">${[['F','Key word = <u>bring</u>. 1 mark = one thing.'],['I','Only one paragraph, so scan the whole notice.'],['N','Scan for “bring” → “students are welcome to <u>bring</u> binoculars”.'],['D','Answer: <b>Binoculars.</b> Not telescopes — those are <i>provided</i> by the club.']].map((s,i)=>`<li class="${i<(S.we||1)?'':'hide'}"><b>${s[0]}:</b> ${s[1]}</li>`).join('')}</ol><button data-we>${(S.we||1)<4?'Next step':'Start again'}</button></div></div>
+ <div><p><b>Now you.</b> Use FIND, then check.</p>${GUIDED.map(g=>qHTML('g',{...g,m:g.n==='e'?2:1})).join('')}
+ <h3>Synonym hunt</h3><p>Find the word in the notice that matches each question word.</p><div class="chk">${SYN.map((s,i)=>`<div class="r"><span>${s[0]}</span><span style="flex:1 1 180px;max-width:260px"><input type="text" id="syn-${i}" data-id="syn-${i}" value="${esc(S.ans['syn-'+i])}" aria-label="Word in the notice for ${s[0]}"></span></div>`).join('')}</div>
+ <p style="margin-top:12px"><button class="soft" data-syn>Show synonym answers</button></p><p id="synres" class="${S.open.syn?'':'hide'}">${SYN.map(s=>`${s[0]} = <b>${s[1]}</b>`).join(' · ')}</p></div></div></div></section>
+
+ <section class="band alt"><div class="wrap">${secH(4,'Your turn · 20 marks','p4')}<p><b>Step 1:</b> skim the article in 2 minutes, then say in one sentence what it is about. <b>Step 2:</b> answer the questions with FIND. Answer everything first, then check.</p>
+ <div class="study"><div class="text">${passage(L1,'How one city hotel became home to 120,000 bees')}</div><div>${L1.secs[0][1].map(q=>qHTML(L1.id,q)).join('')}${scoreCard(L1)}<div class="box sun hide" id="fb"><h3>A message for you</h3><p></p></div></div></div></div></section>
+
+ <section class="band"><div class="wrap">${secH(5,'Self-check','p5')}<div class="chk">${SELF.map((t,i)=>`<div class="r"><span>I can ${t}</span><div>${['Not yet','Getting there','Got it'].map((l,k)=>`<button data-chk="${i}" data-v="${k}" class="${done[i]===k?'on':''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
+ <p style="margin-top:18px"><a class="btn big" href="#home">Back to my lessons</a></p></div></section>${fab()}`;
+}
+
+/* ================= ROUTER & EVENTS ================= */
+const R={home,plan,diagnostic:diag,'lesson-1':lesson1,'lesson-2':lesson2};
+let cur='home';
+function go(){const h=(location.hash||'#home').slice(1);cur=R[h]?h:'home';app.innerHTML=R[cur]();document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));document.getElementById('sheetroot').innerHTML='';if(TESTS[cur])loadFeedback();if(cur==='plan'){if(DB&&ME.owner&&UNLOCK)watchAll();drawParent()}}
+addEventListener('hashchange',()=>{go();scrollTo(0,0)});
+const allQ=()=>Object.values(TESTS).flatMap(d=>d.secs.flatMap(s=>s[1]).map(q=>[d,q]));
+const findQ=id=>{for(const [d,q] of allQ())if(`${d.id}-${q.n}`===id)return[d,q];return[null,null]};
+const tidOf=id=>Object.keys(TESTS).filter(k=>id.startsWith(k+'-')).sort((a,b)=>b.length-a.length)[0]||null;
+const onVal=e=>{const t=e.target,id=t.dataset.id;if(!id)return;S.ans[id]=t.value;save();const tid=tidOf(id);if(tid)refresh(tid)};
+document.addEventListener('input',onVal);document.addEventListener('change',onVal);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('sheetroot').innerHTML='';if(e.key==='Enter'&&e.target.id==='nm'){e.preventDefault();document.querySelector('[data-setname]')?.click()}if(e.key==='Enter'&&e.target.id==='pin'){e.preventDefault();document.querySelector('[data-pinok]')?.click()}});
+document.addEventListener('click',async e=>{
+ const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('pinset' in d){const a=document.getElementById('pin1').value.trim(),b2=document.getElementById('pin2').value.trim(),m=document.getElementById('pinmsg');if(!/^\d{4,8}$/.test(a)){m.textContent='Use 4 to 8 digits.';return}if(a!==b2){m.textContent='The two PINs don’t match.';return}try{const h=await hashPin(a);await DB.doc('parent/pin').set({h});PIN=h;UNLOCK=true;try{sessionStorage.setItem(PIN_KEY,'1')}catch(e){}watchAll();drawParent()}catch(err){m.textContent='Could not save the PIN. Try again.'}return}
+ if('pinok' in d){const m=document.getElementById('pinmsg');const h=await hashPin(document.getElementById('pin').value.trim());if(h===PIN){UNLOCK=true;try{sessionStorage.setItem(PIN_KEY,'1')}catch(e){}watchAll();drawParent()}else m.textContent='Wrong PIN.';return}
+ if('lock' in d){UNLOCK=false;try{sessionStorage.removeItem(PIN_KEY)}catch(e){}drawParent();return}
+ if(d.fbsave){const id=d.fbsave,ta=document.getElementById('fbt-'+id),st=document.getElementById('fbs-'+id);st.textContent='Saving…';try{await DB.doc('feedback/'+id).set({text:ta.value.slice(0,2000),updatedAt:Date.now()});st.innerHTML='<span class="ok">Saved ✓</span>'}catch(err){st.innerHTML='<span class="no">Could not save. Try again.</span>'}return}
+
+ if('restore' in d){const v=document.getElementById('restoretxt').value;const r=restoreFrom(v);const el=document.getElementById('restoremsg');if(!r.filled){el.innerHTML='<span class="no">Nothing to restore. Paste the whole text from “Copy my results”, starting with the line that names the test.</span>';return}save();go();const m=document.getElementById('restoremsg');document.getElementById('restorebox')?.setAttribute('open','');if(m)m.innerHTML=`<span class="ok">Restored ${r.filled} answers in: ${r.tests.map(x=>TITLES[x]).join(', ')}.</span>`;return}
+ if('sheet' in d){const t=TESTS[cur];document.getElementById('sheetroot').innerHTML=`<div class="sheet" data-close><div role="dialog" aria-label="Reading text"><div class="bar"><b>Reading text</b><button class="soft" data-close>Close</button></div>${passage(t,cur==='lesson-1'?'How one city hotel became home to 120,000 bees':'')}</div></div>`;return}
+ if('close' in d){document.getElementById('sheetroot').innerHTML='';return}
+ if('setname' in d){const v=document.getElementById('nm').value.trim().slice(0,30);if(v){switchTo(v)}return}
+ if(d.pick){switchTo(d.pick);return}
+ if('rename' in d){S.picking=1;go();document.getElementById('nm')?.focus();return}
+ if(d.show){const id=d.show;const [dd,qq]=findQ(id);const r0=document.getElementById('res-'+id);
+  if(!S.open[id]){const empty=qq?!answered(dd.id,qq):!(S.ans[id]||'').trim();if(empty){r0.innerHTML='<span class="no">Answer first, then check.</span>';return}}
+  S.open[id]=!S.open[id];save();document.getElementById('m-'+id).classList.toggle('show',S.open[id]);b.textContent=S.open[id]?'Hide answer':'Check answer';
+  r0.innerHTML=qq&&AUTO.includes(qq.t)&&S.open[id]?(autoMark(dd.id,qq)==null?'<span class="no">Finish all parts first.</span>':resHTML(dd.id,qq)):'';
+  if(dd)refresh(dd.id);return}
+ if(d.mark){S.marks[d.mark]=+d.v;save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const tid=tidOf(d.mark);if(tid)refresh(tid);return}
+ if(d.warm==='2'){let c=0;WARM2.forEach((w,i)=>{const ok=S.ans['w2-'+i]===w[1];if(ok)c++;document.getElementById('w2r-'+i).innerHTML=S.ans['w2-'+i]?(ok?'<span class="ok">✓</span>':'<span class="no">✗</span>'):''});document.getElementById('warmres2').innerHTML=`<b>${c}/8</b> correct${c<8?' — try the red ones again.':' — brilliant!'}`;return}
+ if('warm' in d){let c=0;WARM.forEach((w,i)=>{const ok=S.ans['w-'+i]===w[1];if(ok)c++;document.getElementById('wr-'+i).innerHTML=S.ans['w-'+i]?(ok?'<span class="ok">✓</span>':'<span class="no">✗</span>'):''});document.getElementById('warmres').innerHTML=`<b>${c}/8</b> correct${c<8?' — try the red ones again.':' — brilliant!'}`;return}
+ if('we2' in d){S.we2=(S.we2||1)<4?(S.we2||1)+1:1;save();document.querySelectorAll('#we2 li').forEach((li,i)=>li.classList.toggle('hide',i>=S.we2));b.textContent=S.we2<4?'Next step':'Start again';return}
+ if('we' in d){S.we=(S.we||1)<4?(S.we||1)+1:1;save();document.querySelectorAll('#we li').forEach((li,i)=>li.classList.toggle('hide',i>=S.we));b.textContent=S.we<4?'Next step':'Start again';return}
+ if('syn' in d){S.open.syn=!S.open.syn;save();document.getElementById('synres').classList.toggle('hide',!S.open.syn);return}
+ if(d.chk!=null&&d.chk!==''){S.chk[d.chk]=+d.v;save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+ if(d.copy){const dd=TESTS[d.copy];const s=scoreOf(dd);let txt=`${ALL.cur?ALL.cur+' — ':''}${TITLES[d.copy]}: ${s.got}/${dd.total} (${s.done}/${s.n} questions marked)\n`;
+  dd.secs.forEach(([,qs])=>qs.forEach(q=>{const id=`${dd.id}-${q.n}`;const m=autoMark(dd.id,q);txt+=`Q${q.n}: ${m??'-'}/${q.m}${S.ans[id]&&!q.t?' — '+S.ans[id].replace(/\s+/g,' '):''}\n`}));
+  if(dd===DIAG)txt+='\nSkills: '+Object.keys(SK).map(k=>`${SK[k]} ${(s.by[k]||[0])[0]}/${(s.by[k]||[0,0])[1]}`).join(', ');
+  const el=document.getElementById('cp-'+d.copy);try{await navigator.clipboard.writeText(txt);el.textContent='Copied — paste it in a message.'}catch(err){el.textContent='Copy was blocked on this device.'}}
+});
+document.addEventListener('click',e=>{if(e.target.classList?.contains('sheet'))document.getElementById('sheetroot').innerHTML=''});
+function switchTo(n){delete S.picking;if(ALL.cur)ALL.people[ALL.cur]=S;if(!ALL.people[n]){ALL.people[n]=ALL.cur?blank():S}if(!ALL.cur)delete ALL.anon;ALL.cur=n;S=ALL.people[n];delete S.picking;save();go();pullMine()}
+const start=data=>{if(data&&data.people){ALL=data;S=(ALL.cur&&ALL.people[ALL.cur])||ALL.anon||blank()}go()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
